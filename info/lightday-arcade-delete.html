@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10111d">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="가벼운 오락실 게임 계정과 클라우드 기록 삭제 요청 방법 · Light Arcade: Mini Games account deletion · ライトアーケードのゲームアカウント削除">
+<title>게임 계정 삭제 요청 · 가벼운 오락실</title>
+<style>
+:root{color-scheme:dark;--bg:#10111d;--panel:#1d1e30;--line:#363852;--gold:#ffcf49;--dim:#c4c6de;--ink:#fafaff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(92%,900px);margin:auto}
+header{border-bottom:1px solid #2c2e42;background:#141522}
+header .wrap,.brand,nav,.intro,.contact,.draft,.copy,h2{display:flex;align-items:center}
+header .wrap,.intro{justify-content:space-between;gap:14px}
+header .wrap{padding:17px 0;flex-wrap:wrap}
+.brand{gap:12px;font-size:1.13rem;font-weight:800}
+nav{gap:4px;flex-wrap:wrap}
+a{color:inherit;text-decoration:none}
+nav a,.copy{font-size:.9rem;color:var(--dim);padding:9px 12px;font-weight:650;border-radius:10px}
+nav a[aria-current]{background:#303048;color:var(--gold)}
+nav a:hover,.copy:hover{background:#3b3c57;color:white}
+:focus-visible{outline:3px solid #88cfff;outline-offset:4px}
+main{padding-bottom:22px}
+article:lang(ko){word-break:keep-all;letter-spacing:-.02em}
+article:lang(ja){font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans CJK JP",sans-serif}
+h1,h2,p,ol,dl,dd{margin:0}
+h1{font-size:clamp(1.65rem,5vw,2.35rem);line-height:1.3;letter-spacing:-.04em;text-wrap:balance}
+.intro{padding:38px 0 28px}
+.intro p{color:var(--dim);margin-top:10px;text-wrap:pretty}
+.art{flex:none;width:98px;height:auto}
+.options,.scope{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+section{padding:clamp(18px,3vw,28px);border-radius:18px;background:var(--panel);border:1px solid var(--line);min-width:0}
+h2{font-size:1.28rem;letter-spacing:-.025em;gap:10px;margin-bottom:14px}
+h2 svg,.draft svg,.copy svg{width:1.23em;height:1.23em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h2 svg{color:var(--gold)}
+section p,li,dd{color:var(--dim)}
+strong{color:var(--ink)}
+.contact{flex-wrap:wrap;gap:4px 8px;margin:12px 0;justify-content:space-between}
+.address{font-size:1.035rem;letter-spacing:0;user-select:all;font-weight:600}
+.copy{font-family:inherit;background:#31324c;border:0;cursor:pointer;padding:10px;gap:6px}
+.copy svg{width:16px}
+.draft{width:100%;gap:10px;background:var(--gold);color:#1c1928;font-weight:800;justify-content:center;padding:12px;border-radius:11px;text-align:center}
+.draft:hover{background:#ffe080}
+.note,[role=status]{font-size:.895rem}
+.note{margin-top:13px}
+[role=status]:not(:empty){margin-bottom:10px;color:#89e9bf}
+ol{list-style:none;padding:0;counter-reset:steps}
+li{position:relative;padding-left:42px;counter-increment:steps}
+li+li{margin-top:18px}
+li:before{position:absolute;left:0;top:1px;content:counter(steps);background:#31314a;border-radius:9px;color:#d2c5ff;display:grid;place-items:center;width:29px;height:29px;font-weight:800;font-size:.93rem}
+.scope{gap:32px;padding:28px 4px 4px}
+dt{font-weight:750;color:#f2f2ff;margin-bottom:6px}
+dd{font-size:.95rem}
+footer{color:#a3a6c1;padding:18px 0 30px;border-top:1px solid var(--line);font-size:.84rem}
+[hidden]{display:none!important}
+@media(max-width:780px){.options,.scope{grid-template-columns:1fr}.scope{gap:18px}.intro{padding:26px 0 22px}.art{width:76px}.contact{justify-content:flex-start;gap:8px 16px}}
+@media(max-width:580px){header .wrap{justify-content:center;flex-direction:column;gap:9px;padding:12px 0}.brand{font-size:1.04rem}.brand svg{width:30px;height:30px}.art{display:none}.wrap{width:min(91%,900px)}.options{gap:12px}.address{font-size:.96rem}.copy{font-size:.83rem;padding:10px 8px}.contact{column-gap:6px}h2{font-size:1.17rem}}
+
+article{scroll-margin-block-start:14rem}
+.version{margin:0 0 22px;padding:16px clamp(14px,3vw,24px);border:1px solid #49496b;background:#20223b;border-radius:16px;color:#e6e9ff;line-height:1.62;font-size:.96rem}
+.version strong{color:#ffdb73}
+.version p{margin:.6em 0 0}
+.version a{display:inline-block;padding-block:.48rem;font-weight:650}
+@media print{.version,.version strong,.version summary{color:#111;background:white}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M3 6l9 7 9-7"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5v-.5A2 2 0 0 0 13 3H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+<symbol id="mascot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges">
+  
+  <g fill="#201634">
+    <!-- Round silhouette and three tufts -->
+    <path d="M4 22H5V19H6V17H8V15H10V13H12V12H15V10H14V8H13V6H12V3H17V4H19V5H21V7H22V5H23V3H25V2H27V1H30V5H29V8H30V7H32V6H37V9H35V10H34V11H33V13H35V14H37V16H39V18H40V20H41V23H42V32H41V35H40V37H38V39H36V41H33V43H30V44H27V45H18V44H15V43H12V41H10V40H8V38H6V35H5V32H4Z"/>
+    <path fill="#b09bdd" d="M6 22H7V19H8V18H9V17H10V16H11V15H13V14H15V13H18V11H17V9H16V7H15V5H17V6H19V8H20V10H21V11H23V9H24V6H25V5H26V4H28V5H27V8H26V11H28V10H30V9H32V8H34V9H33V10H32V11H31V12H30V14H32V15H34V16H35V17H36V18H37V19H38V21H39V24H40V31H39V34H38V36H37V37H36V38H35V39H33V40H31V41H29V42H26V43H19V42H16V41H13V40H12V39H10V37H9V36H8V34H7V31H6Z"/>
+    <path fill="#e0d5fa" d="M6 22H7V19H8V18H9V17H10V16H11V15H13V14H15V13H18V11H17V9H16V7H15V5H17V6H19V8H20V10H21V11H23V9H24V6H25V5H26V4H28V5H27V8H26V11H28V10H30V9H32V8H34V9H33V10H32V11H31V12H30V14H32V15H34V16H35V17H36V18H37V19H38V21H39V24H40V29H39V32H38V34H37V35H36V36H35V37H33V38H31V39H28V40H25V41H19V40H15V39H13V38H11V37H10V36H9V34H8V32H7V29H6Z"/>
+    <path fill="#fffaff" d="M6 22H7V19H8V18H9V17H10V16H11V15H13V14H15V13H18V11H17V9H16V7H15V5H17V6H19V8H20V10H21V11H23V9H24V6H25V5H26V4H28V5H27V8H26V11H28V10H30V9H32V8H34V9H33V10H32V11H31V12H30V14H32V15H34V16H35V17H36V18H37V20H38V23H39V28H38V31H37V33H36V34H35V35H33V36H31V37H28V38H25V39H18V38H15V37H13V36H11V35H10V34H9V33H8V31H7V28H6Z"/>
+    <!-- Paws -->
+    <path d="M7 27H4V28H2V30H1V34H2V36H4V37H8V36H9V34H7Z"/>
+    <path fill="#b09bdd" d="M7 29H5V30H4V31H3V34H4V35H7V34H8V32H7Z"/>
+    <path fill="#fffaff" d="M7 29H5V30H4V31H3V33H6V32H7Z"/>
+    <g class="wave">
+    <path d="M37 26H38V24H40V21H42V20H46V21H47V23H48V27H47V29H46V30H45V31H43V32H40V33H38V31H37Z"/>
+    <path fill="#b09bdd" d="M37 27H39V26H41V23H42V22H45V23H46V27H45V28H44V29H42V30H39V31H37Z"/>
+    <path fill="#fffaff" d="M36 27H39V26H41V23H42V22H45V23H46V25H45V26H44V27H43V28H41V29H37V30H36Z"/>
+    </g>
+    <!-- Blush, eyes and open smile -->
+    <path fill="#ff90b4" d="M9 24H13V25H14V28H13V29H9V28H8V25H9ZM31 24H35V25H36V28H35V29H31V28H30V25H31Z"/>
+    <path fill="#ff6595" d="M10 26H11V28H10ZM12 25H13V27H12ZM31 26H32V28H31ZM33 25H34V27H33Z"/>
+    <path fill="#ffc7dc" d="M9 25H11V26H9ZM31 25H33V26H31Z"/>
+    <g class="eyes-open">
+      <path d="M15 20H17V21H18V24H17V25H15V24H14V21H15ZM27 20H29V21H30V24H29V25H27V24H26V21H27Z"/>
+      <path fill="#fff" d="M15 21H16V22H15ZM27 21H28V22H27Z"/>
+    </g>
+    <path class="eyes-shut" fill="#201634" opacity="0" d="M13 22h1v-1h4v1h1v2h-2v-1h-2v1h-2ZM25 22h1v-1h4v1h1v2h-2v-1h-2v1h-2Z"/>
+    <path d="M18 25H26V30H25V32H24V33H20V32H19V30H18Z"/>
+    <path fill="#ac2356" d="M20 27H24V30H23V31H21V30H20Z"/>
+    <path fill="#ff7288" d="M20 29H24V30H23V31H21V30H20Z"/>
+    <!-- Feet -->
+    <path d="M11 37H16V38H17V39H18V41H19V45H18V46H17V47H12V46H10V45H9V43H8V39H9V38H11ZM29 37H34V38H36V39H37V43H36V45H35V46H33V47H28V46H27V45H26V41H27V39H28V38H29Z"/>
+    <path fill="#b09bdd" d="M11 39H15V40H16V42H17V45H13V44H11V43H10V40H11ZM30 39H34V40H35V43H34V44H32V45H28V42H29V40H30Z"/>
+    <path fill="#e0d5fa" d="M11 39H15V40H16V43H12V42H10V40H11ZM30 39H34V40H35V42H33V43H29V40H30Z"/>
+    <path fill="#fffaff" d="M11 39H15V40H12V41H10V40H11ZM30 39H34V40H31V41H29V40H30Z"/>
+  </g>
+</symbol>
+</defs>
+</svg>
+<header>
+<div class="wrap">
+<div class="brand"><svg aria-hidden="true" width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+<path fill="#626388" d="M13 10h6v11h-6z"/><path fill="#e1e4fd" d="M13 11h3v8h-3z"/>
+<path fill="#ff4956" d="M12 1h8v2h2v2h1v6h-2v2h-2v1h-7v-1h-2v-2H9V5h1V3h2z"/>
+<path fill="#ab2251" d="M10 10h9V8h2V4h1v1h1v6h-2v2h-2v1h-7v-1h-2z"/>
+<path fill="#fffacc" d="M12 4h5v2h-3v2h-2z"/>
+<path fill="#918dea" d="M4 19h24v2h2v2h1v7h-3v1H4v-1H1v-7h1v-2h2z"/>
+<path fill="#ffce53" d="M4 19h24v2h2v2h1v2H1v-2h1v-2h2z"/>
+<path fill="#fff099" d="M4 19h22v2H4z"/><path fill="#404066" d="M1 27h30v3H1zM10 19h12v2H10z"/>
+<path fill="#fd474b" d="M23 17h5v3h-5z"/><path fill="#f9cb54" d="M5 26h7v2H5zM22 26h4v2h-4z"/>
+</svg>
+<span>가벼운 오락실</span></div>
+<nav aria-label="언어 · Language · 言語">
+<a href="#ko" lang="ko" hreflang="ko">한국어</a>
+<a href="#en" lang="en" hreflang="en">English</a>
+<a href="#ja" lang="ja" hreflang="ja">日本語</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<article id="ko" lang="ko" data-name="가벼운 오락실">
+<div class="intro">
+<div><h1>게임 계정 삭제 요청</h1><p>앱에 삭제 메뉴가 없거나 설치하지 않은 경우에도 아래 이메일로 요청할 수 있습니다. 요청을 확인한 뒤 필요한 본인 확인 절차와 처리 일정을 안내합니다.</p></div>
+<svg aria-hidden="true" class="art" viewBox="0 0 98 74"><use href="#mascot" x="12" y="1" width="72" height="72"/><path fill="#ffcf49" d="M5 17h3v4h4v3H8v4H5v-4H1v-3h4zm84 26h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/><path fill="#aa9efc" d="M85 3h3v3h3v3h-3v3h-3V9h-3V6h3zM7 55h4v4H7z"/></svg>
+</div>
+<div class="options">
+<section>
+<h2><svg aria-hidden="true"><use href="#mail"/></svg>이메일로 요청하기</h2>
+<p>게임에 사용한 <strong>Google 계정의 이메일 주소</strong>로 메일을 보내 주세요. 게임 계정과 클라우드 기록을 삭제해 달라고 적어 주세요.</p>
+<div class="contact">
+<span class="address" dir="ltr">jscmik01@gmail.com</span>
+<button type="button" class="copy" hidden data-success="주소를 복사했습니다." data-fallback="주소를 선택했습니다. 직접 복사해 주세요."><svg aria-hidden="true"><use href="#copy"/></svg>주소 복사</button>
+</div>
+<p role="status"></p>
+<a class="draft" href="mailto:jscmik01@gmail.com?subject=%EA%B0%80%EB%B2%BC%EC%9A%B4%20%EC%98%A4%EB%9D%BD%EC%8B%A4%20%EA%B2%8C%EC%9E%84%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD&amp;body=%EC%9D%B4%20%EC%9D%B4%EB%A9%94%EC%9D%BC%20%EC%A3%BC%EC%86%8C%EB%A1%9C%20%EB%A1%9C%EA%B7%B8%EC%9D%B8%ED%95%9C%20%EA%B0%80%EB%B2%BC%EC%9A%B4%20%EC%98%A4%EB%9D%BD%EC%8B%A4%20%EA%B2%8C%EC%9E%84%20%EA%B3%84%EC%A0%95%EA%B3%BC%20%EC%97%B0%EA%B2%B0%EB%90%9C%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EC%A0%80%EC%9E%A5%20%EA%B8%B0%EB%A1%9D%EC%9D%84%20%EC%82%AD%EC%A0%9C%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94."><svg aria-hidden="true"><use href="#mail"/></svg>삭제 요청 메일 작성</a>
+<p class="note">메일을 확인하고 직접 전송해 주세요. 비밀번호나 인증 코드는 보내지 마세요.</p>
+</section>
+<section>
+<h2><svg aria-hidden="true"><use href="#phone"/></svg>앱에서 삭제하기</h2>
+<ol role="list">
+<li>다른 기기에서 게임을 닫고 <strong>마이</strong>에서 게임에 사용한 Google 계정으로 로그인합니다.</li><li><strong>계정 및 데이터 관리 → 게임 계정 삭제</strong>를 선택하고 삭제할 내용을 확인합니다.</li><li>같은 Google 계정으로 본인 인증을 다시 한 뒤 화면 안내를 따릅니다.</li>
+</ol>
+</section>
+</div>
+<div class="version"><strong>버전별 안내</strong><p>1.7.x에서는 게스트와 로그인한 사용자가 기기 기록을 공유합니다. 로그아웃하거나 게임 계정을 삭제해도 기기 기록과 내보낸 파일은 남습니다.</p><p>로그아웃이나 게임 계정 삭제 후에도 기기 내 식별자와 광고 보상 횟수는 남을 수 있습니다. Android에서 앱 데이터를 지우면 이 정보도 삭제됩니다.</p></div>
+<dl class="scope">
+<div><dt>삭제되는 데이터</dt><dd>이 게임의 Firebase 계정과 클라우드 저장본을 삭제합니다. 삭제 후에는 되돌릴 수 없습니다. 저장본에는 닉네임, 점수, 단계, 별, 코인과 아이템 정보가 포함됩니다. 클라우드 기록만 삭제됐다는 안내가 뜨면 같은 계정으로 다시 시도하세요.</dd></div>
+<div><dt>그대로 남는 데이터</dt><dd>Google 계정은 유지됩니다. Android 1.8.0 이상에서 앱을 통해 직접 삭제를 완료하면 이 앱에 있는 해당 계정과 일반 게스트의 기록도 지워집니다. 이전 공용 기록과 게스트 사본은 이 앱에 남습니다. 다른 기기나 웹의 기록, 이전에 내보낸 파일은 원격으로 지워지지 않습니다. 메일로 삭제를 요청한 경우에도 기기 기록은 직접 지워 주세요.</dd></div>
+</dl>
+<p class="note">메일을 보낸 즉시 삭제되지는 않습니다. 처리 전에 본인 확인을 요청할 수 있습니다. Firebase Authentication은 인증 IP 기록을 수 주간 보관합니다. 계정 삭제가 시작된 뒤 기타 인증 정보가 운영 및 백업 시스템에서 제거되기까지 최대 180일이 걸릴 수 있습니다. 문의 메일은 법령상 보관 의무가 없으면 처리가 끝난 뒤 지체 없이 삭제합니다.</p>
+<p class="note"><a href="lightday-arcade.html#ko">개인정보처리방침</a> · <a href="../TermsOfUse/lightday-arcade.html#ko">이용약관</a></p>
+</article>
+<article id="en" lang="en" data-name="Light Arcade: Mini Games">
+<div class="intro">
+<div><h1>Delete your game account</h1><p>If you cannot find the deletion option or no longer have the app, you can still email us. We will explain any ownership check and the expected processing time after reviewing your request.</p></div>
+<svg aria-hidden="true" class="art" viewBox="0 0 98 74"><use href="#mascot" x="12" y="1" width="72" height="72"/><path fill="#ffcf49" d="M5 17h3v4h4v3H8v4H5v-4H1v-3h4zm84 26h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/><path fill="#aa9efc" d="M85 3h3v3h3v3h-3v3h-3V9h-3V6h3zM7 55h4v4H7z"/></svg>
+</div>
+<div class="options">
+<section>
+<h2><svg aria-hidden="true"><use href="#mail"/></svg>Request by email</h2>
+<p>Email us from the <strong>Google Account linked to the game</strong>. Ask us to delete your game account and its cloud save.</p>
+<div class="contact">
+<span class="address" dir="ltr">jscmik01@gmail.com</span>
+<button type="button" class="copy" hidden data-success="Email address copied." data-fallback="Address selected. Use your device’s copy command."><svg aria-hidden="true"><use href="#copy"/></svg>Copy address</button>
+</div>
+<p role="status"></p>
+<a class="draft" href="mailto:jscmik01@gmail.com?subject=Light%20Arcade%3A%20Mini%20Games%20account%20deletion%20request&amp;body=Please%20delete%20my%20Light%20Arcade%3A%20Mini%20Games%20account%20linked%20to%20this%20email%20address%20and%20its%20cloud%20save."><svg aria-hidden="true"><use href="#mail"/></svg>Draft a deletion request</a>
+<p class="note">Review and send the email yourself. Never include passwords or verification codes.</p>
+</section>
+<section>
+<h2><svg aria-hidden="true"><use href="#phone"/></svg>Delete in the app</h2>
+<ol role="list">
+<li>Close the game on other devices. Open <strong>Me</strong> and sign in with the Google Account you use for this game.</li><li>Choose <strong>Account and data → Delete game account</strong> and review what will be deleted.</li><li>Verify your identity again with the same Google Account and follow the prompts.</li>
+</ol>
+</section>
+</div>
+<div class="version"><strong>Version guide</strong><p>In 1.7.x, guests and signed-in players share local progress. Signing out or deleting the game account leaves local progress and exported files on the device.</p><p>A local identifier and the ad reward counter may remain after sign-out or game account deletion. Clearing app data in Android also removes these entries.</p></div>
+<dl class="scope">
+<div><dt>What gets deleted</dt><dd>Deleting your Firebase account for this game and its cloud save is permanent. The save includes your nickname, scores, stages, stars, coins and items. If the app reports that only the cloud save was deleted, retry with the same account.</dd></div>
+<div><dt>What stays</dt><dd>Your Google Account stays active. Completing deletion in Android app version 1.8.0 or later also clears local records for that account and the regular guest in this app. Older shared progress and its guest copy remain in this app. Records on other devices, browser data and previously exported files are not erased remotely. If you request deletion by email, clear local records yourself.</dd></div>
+</dl>
+<p class="note">Sending an email does not immediately delete your account. We may need to verify your identity first. Firebase Authentication keeps authentication IP logs for a few weeks. Once account deletion starts, removing other authentication data from live and backup systems may take up to 180 days. We delete support emails promptly after resolving the request unless retention is required by law.</p>
+<p class="note"><a href="lightday-arcade.html#en">Privacy Policy</a> · <a href="../TermsOfUse/lightday-arcade.html#en">Terms of Service</a></p>
+</article>
+<article id="ja" lang="ja" data-name="ライトアーケード">
+<div class="intro">
+<div><h1>ゲームアカウントの削除</h1><p>削除メニューがない場合やアプリを削除した場合も、メールで依頼できます。依頼を確認した後、必要な本人確認の手順と処理の見込み時期をご案内します。</p></div>
+<svg aria-hidden="true" class="art" viewBox="0 0 98 74"><use href="#mascot" x="12" y="1" width="72" height="72"/><path fill="#ffcf49" d="M5 17h3v4h4v3H8v4H5v-4H1v-3h4zm84 26h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/><path fill="#aa9efc" d="M85 3h3v3h3v3h-3v3h-3V9h-3V6h3zM7 55h4v4H7z"/></svg>
+</div>
+<div class="options">
+<section>
+<h2><svg aria-hidden="true"><use href="#mail"/></svg>メールで依頼する</h2>
+<p>ゲームのログインに使った<strong> Google アカウントのメールアドレス</strong>から、下記の宛先にゲームアカウントとクラウドデータの削除を依頼してください。</p>
+<div class="contact">
+<span class="address" dir="ltr">jscmik01@gmail.com</span>
+<button type="button" class="copy" hidden data-success="宛先をコピーしました。" data-fallback="宛先を選択しました。手動でコピーしてください。"><svg aria-hidden="true"><use href="#copy"/></svg>宛先をコピー</button>
+</div>
+<p role="status"></p>
+<a class="draft" href="mailto:jscmik01@gmail.com?subject=%E3%83%A9%E3%82%A4%E3%83%88%E3%82%A2%E3%83%BC%E3%82%B1%E3%83%BC%E3%83%89%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E5%89%8A%E9%99%A4%E4%BE%9D%E9%A0%BC&amp;body=%E3%81%93%E3%81%AE%E3%83%A1%E3%83%BC%E3%83%AB%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%A7%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%97%E3%81%9F%E3%83%A9%E3%82%A4%E3%83%88%E3%82%A2%E3%83%BC%E3%82%B1%E3%83%BC%E3%83%89%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%81%A8%E3%80%81%E7%B4%90%E3%81%A5%E3%81%8F%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%81%AE%E3%82%BB%E3%83%BC%E3%83%96%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E5%89%8A%E9%99%A4%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82"><svg aria-hidden="true"><use href="#mail"/></svg>削除依頼メールを作成</a>
+<p class="note">内容を確認し、ご自身で送信してください。パスワードや認証コードは送らないでください。</p>
+</section>
+<section>
+<h2><svg aria-hidden="true"><use href="#phone"/></svg>アプリで削除する</h2>
+<ol role="list">
+<li>他の端末でゲームを閉じ、<strong>マイ</strong>でゲームに使った Google アカウントにログインします。</li><li><strong>アカウントとデータの管理 → ゲームアカウントを削除</strong>を選び、削除内容を確認します。</li><li>同じ Google アカウントで再度本人確認を行い、画面の案内に従います。</li>
+</ol>
+</section>
+</div>
+<div class="version"><strong>バージョン別のご案内</strong><p>1.7.x ではゲストとログイン中のユーザーが端末の記録を共有します。ログアウトやゲームアカウントの削除後も、端末の記録と書き出したファイルは残ります。</p><p>ログアウトやゲームアカウントの削除後も、端末内の識別子と広告報酬の受取回数が残る場合があります。Android でアプリのデータを消去するとこれらの情報も削除されます。</p></div>
+<dl class="scope">
+<div><dt>削除されるデータ</dt><dd>このゲーム用の Firebase アカウントとクラウドのセーブデータを削除します。元に戻せません。保存したニックネーム、スコア、ステージ、星、コイン、アイテムが対象です。クラウドの記録のみ削除された場合は同じアカウントで再試行してください。</dd></div>
+<div><dt>残るデータ</dt><dd>Google アカウントはそのまま使えます。Android 版 1.8.0 以降でアプリから削除を完了すると、このアプリ内の該当アカウントと通常のゲストの記録も消去します。以前の共有記録とゲスト用コピーはこのアプリに残ります。他の端末やウェブの記録、過去に出力したファイルは遠隔で消去されません。メールで依頼した場合も端末内の記録はご自身で削除してください。</dd></div>
+</dl>
+<p class="note">メールを送信した時点では削除されません。手続きの前に本人確認をお願いする場合があります。Firebase Authentication は認証時の IP ログを数週間保管します。アカウント削除の開始後、その他の認証情報が稼働中のシステムとバックアップから削除されるまでに最大180日かかることがあります。お問い合わせメールは法令上の保管義務がある場合を除き、対応後速やかに削除します。</p>
+<p class="note"><a href="lightday-arcade.html#ja">プライバシーポリシー</a> · <a href="../TermsOfUse/lightday-arcade.html#ja">利用規約</a></p>
+</article>
+</main>
+<footer class="wrap">Android · com.tjm.lightdayarcade</footer>
+<script>
+if (location.protocol === 'file:' && !/\/(info|TermsOfUse)\/[^/]+$/.test(location.pathname)) {
+    for (const a of document.querySelectorAll('article a[href*=".html#"]')) {
+      const target = a.getAttribute('href');
+      if (target.startsWith('../TermsOfUse/')) a.href = 'lightday-arcade-terms.html' + a.hash;
+      else if (target.startsWith('../info/')) a.href = target.slice(8);
+    }
+  }
+(() => {
+  const articles = Array.from(document.querySelectorAll('article'));
+  const tabs = Array.from(document.querySelectorAll('nav a'));
+  function show() {
+    const requested = location.hash.slice(1) || new URLSearchParams(location.search).get('lang') || navigator.language.split('-')[0];
+    const selected = articles.find(item => item.lang === requested) || document.getElementById('en');
+    for (const item of articles) item.hidden = item !== selected;
+    for (const link of tabs) {
+      if (link.lang === selected.lang) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
+    document.documentElement.lang = selected.lang;
+    document.title = selected.querySelector('h1').textContent + ' · ' + selected.dataset.name;
+    document.querySelector('.brand span').textContent = selected.dataset.name;
+    window.scrollTo(0,0);
+  }
+  for (const link of tabs) link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    try {
+      history.replaceState(null, '', link.hash);
+      show();
+    } catch {
+      location.hash = link.hash;
+    }
+  });
+  window.addEventListener('hashchange', show);
+  show();
+  for (const button of document.querySelectorAll('.copy')) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const address = button.parentNode.querySelector('.address');
+      const note = button.closest('section').querySelector('[role=status]');
+      try {
+        await navigator.clipboard.writeText(address.textContent);
+        note.textContent = button.dataset.success;
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(address);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        note.textContent = button.dataset.fallback;
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
