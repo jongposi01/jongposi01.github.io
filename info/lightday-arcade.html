@@ -69,11 +69,12 @@ article{scroll-margin-block-start:14rem}
 <h1 id="title-en">Privacy Policy</h1>
 <p class="summary">TJ&amp;MJ operates Light Arcade: Mini Games (com.tjm.lightdayarcade). You can play as a guest. Google sign-in and cloud storage are optional.</p>
 </div>
-<aside class="version"><strong>Which version are you using?</strong><p>Versions without sign-in, including 1.6.3, store progress locally. Google sign-in, manual cloud saves and in-app account deletion are available only in Android versions that support them.</p><p>In 1.7.x, guests and signed-in players share local progress. Signing out or deleting the game account leaves local progress and exported files on the device.</p><p>From 1.8.0, guests and Google Accounts have separate local records. You can open a guest copy of older shared progress. It cannot be moved to a Google Account. File backup and restore are no longer available.</p><a href="lightday-arcade-delete.html#en">Request game account deletion</a></aside>
+<aside class="version"><strong>Which version are you using?</strong><p>Versions without sign-in, including 1.6.3, save progress only on your device. Supported Android versions offer Google sign-in, manual cloud saves and in-app deletion. Even after uninstalling the app, you can delete an existing game account on the web or request deletion by email.</p><p>In 1.7.x, guests and signed-in players share local progress. Signing out or deleting the game account leaves local progress and exported files on the device.</p><p>From 1.8.0, guests and Google Accounts have separate local records. You can open a guest copy of older shared progress. It cannot be moved to a Google Account. File backup and restore are no longer available.</p><a href="lightday-arcade-delete.html#en">Delete a game account or request deletion by email</a></aside>
 <div class="paper"><section><h2><span aria-hidden="true">01</span>On this device</h2>
 <p>Progress, scores, nickname, favorites, coins, inventory, reward history and preferences are saved locally. From version 1.8.0, the Android app uses local identifiers to separate guest progress and each Google Account’s records. App and browser progress are also separate. Earlier records with no verified owner remain separate and are never linked to a Google Account.</p></section>
-<section><h2><span aria-hidden="true">02</span>Google sign-in</h2>
-<p>When you sign in on Android, Google and Firebase Authentication use account identifiers, email, available Google profile details and credentials to create your game account and keep you signed in. IP addresses and user agent information help authenticate and prevent abuse. The game does not ask for your Google password.</p></section>
+<section><h2><span aria-hidden="true">02</span>Google sign-in and identity verification on the web</h2>
+<p>When you sign in on Android, Google and Firebase Authentication use account identifiers, email, available Google profile details and credentials to create your game account and keep you signed in. IP addresses and user agent information help authenticate and prevent abuse. The game does not ask for your Google password.</p>
+<p>When you start verification on the deletion page, Google and Firebase Authentication process account identifiers, your email address, credentials and connection details. The page holds your credentials temporarily in memory to verify your existing game account. It does not create accounts, download game progress or save anything to the cloud.</p></section>
 <section><h2><span aria-hidden="true">03</span>Manual cloud saves</h2>
 <p>Choosing save, load or merge retrieves your account’s save for comparison. Only confirming a save uploads the local profile, nickname, game records, stages, stars, level, coins, items, titles, rewards and settings to Google Cloud Firestore in Seoul. One save per account is kept until replaced or the game account is deleted. Game progress is never uploaded automatically.</p></section>
 <section><h2><span aria-hidden="true">04</span>Ads and updates</h2>
@@ -81,12 +82,16 @@ article{scroll-margin-block-start:14rem}
 <section><h2><span aria-hidden="true">05</span>Processing abroad and retention</h2>
 <p>At sign-in and session renewal, Google’s Firebase Authentication receives data over an encrypted connection and processes it in the US. Google reports that logged authentication IP addresses are kept for several weeks and that other authentication data may take up to 180 days to be removed from live and backup systems after account deletion starts. You can play as a guest instead. Ads and Play data may also be processed abroad. Retention varies by service and purpose.</p></section>
 <section><h2><span aria-hidden="true">06</span>Deleting your account and cloud save</h2>
-<p>Under Me → Account and data → Delete game account, verify the same Google account again. This removes the game account and cloud save but keeps your Google account. Without the app, email support from the address you used to play. We may need to verify ownership. Signing out or uninstalling leaves the cloud save in place.</p></section>
+<p><strong>In the app</strong><br>Go to Me → Account and data → Delete game account. Verify your identity again with the Google Account you used to play.</p>
+<p><strong>On the web</strong><br>Close the game on other devices. Open the deletion page linked above and verify your identity with the Google Account you used to play. Check the account and what will be deleted, then confirm deletion. Verifying your identity alone does not delete anything.</p>
+<p><strong>By email</strong><br>Send your request to support from your registered email address. Our team will send a separate message to that address. If you made the request, reply from the same address to confirm deletion. The initial email alone does not trigger deletion. Never send passwords or Google verification codes.</p>
+<p>Once deletion is complete, your game account and cloud save are gone. Your Google Account remains active. Web and email requests do not remotely erase app or browser data or exported files. Signing out or uninstalling the app leaves your cloud save in place.</p></section>
 <section><h2><span aria-hidden="true">07</span>Signing out and clearing local data · Version 1.8.0 and later</h2>
 <p>Completing sign-out or game account deletion in the Android app clears local records for this account and the regular guest in this app, then starts a new guest. Earlier shared progress and its guest copy remain, along with your language and sound settings. Signing out or deleting an account does not reset the device’s daily ad reward count. Records on other devices, browser data and files exported in earlier versions are not removed remotely. To remove local records, clear app data in Android or site data in the browser. Delete old exported files where you saved them.
 A local identifier and the ad reward counter may remain after sign-out or game account deletion. Clearing app data in Android also removes these entries.</p></section>
 <section><h2><span aria-hidden="true">08</span>Storage and deletion</h2>
-<p>We use Google’s Firebase Authentication and Cloud Firestore to manage game accounts and cloud saves. Authentication and cloud transfers use encrypted connections. Access to cloud progress is restricted by account. We remove the corresponding game account and save document when a deletion request is completed. Local app or browser records may remain until you clear them.</p></section>
+<p>We use Google’s Firebase Authentication and Cloud Firestore to manage game accounts and cloud saves. Authentication and cloud transfers use encrypted connections. Access to cloud progress is restricted by account. We remove the corresponding game account and save document when a deletion request is completed. Local app or browser records may remain until you clear them.</p>
+<p>We delete the cloud save, if present, before removing the game account. If only the save was deleted, retry with the same account. Contact support if you cannot confirm the outcome.</p></section>
 <section><h2><span aria-hidden="true">09</span>Support and bug reports</h2>
 <p>We use the email address, message and optional app details you send only to respond and resolve the issue. We delete them promptly after resolution unless retention is legally required. Do not send passwords, verification codes or game data files.</p></section>
 <section><h2><span aria-hidden="true">10</span>Your choices</h2>
@@ -119,11 +124,12 @@ We announce changes and their effective dates in the app or on the public inform
 <h1 id="title-ja">プライバシーポリシー</h1>
 <p class="summary">TJ&amp;MJ はライトアーケード（com.tjm.lightdayarcade）を運営しています。ゲストでも遊べます。Google ログインとクラウド保存は任意です。</p>
 </div>
-<aside class="version"><strong>ご利用のバージョンをご確認ください</strong><p>1.6.3 などログイン機能のないバージョンは記録を端末に保存します。Google ログイン、手動のクラウド保存、アプリ内でのゲームアカウント削除は、各機能に対応する Android 版でのみ利用できます。</p><p>1.7.x ではゲストとログイン中のユーザーが端末の記録を共有します。ログアウトやゲームアカウントの削除後も、端末の記録と書き出したファイルは残ります。</p><p>1.8.0 以降はゲストと Google アカウントごとに端末の記録を分けます。以前の共有記録はゲスト用コピーとして開けますが、Google アカウントには移せません。ファイルによるバックアップと復元は利用できません。</p><a href="lightday-arcade-delete.html#ja">ゲームアカウントの削除依頼</a></aside>
+<aside class="version"><strong>ご利用のバージョンをご確認ください</strong><p>1.6.3 などログイン機能のないバージョンは記録を端末のみに保存します。対応する Android 版では Google ログイン、手動のクラウド保存、アプリ内でのアカウント削除を利用できます。アプリを削除した後でも、既存のゲームアカウントをウェブで削除するか、メールで削除を依頼できます。</p><p>1.7.x ではゲストとログイン中のユーザーが端末の記録を共有します。ログアウトやゲームアカウントの削除後も、端末の記録と書き出したファイルは残ります。</p><p>1.8.0 以降はゲストと Google アカウントごとに端末の記録を分けます。以前の共有記録はゲスト用コピーとして開けますが、Google アカウントには移せません。ファイルによるバックアップと復元は利用できません。</p><a href="lightday-arcade-delete.html#ja">ゲームアカウントの削除とメールでの依頼</a></aside>
 <div class="paper"><section><h2><span aria-hidden="true">01</span>端末内の記録</h2>
 <p>進行状況、スコア、ニックネーム、お気に入り、コイン、アイテム、報酬履歴と設定を端末またはブラウザに保存します。Android 版 1.8.0 以降では端末内の識別子を使い、ゲストと各 Google アカウントのゲーム記録を分けます。アプリとブラウザの記録も別々です。更新前の所有者を確認できない記録は別に保管し、Google アカウントに紐付けません。</p></section>
-<section><h2><span aria-hidden="true">02</span>Google ログイン</h2>
-<p>Android アプリでログインすると、Google と Firebase Authentication がアカウント識別子、メールアドレス、Google から提供される基本プロフィールと認証情報をアカウント作成とログイン維持に使用します。認証と不正防止のために IP アドレスと利用環境情報も処理します。ゲームが Google のパスワードを求めることはありません。</p></section>
+<section><h2><span aria-hidden="true">02</span>Google ログインとウェブでの本人確認</h2>
+<p>Android アプリでログインすると、Google と Firebase Authentication がアカウント識別子、メールアドレス、Google から提供される基本プロフィールと認証情報をアカウント作成とログイン維持に使用します。認証と不正防止のために IP アドレスと利用環境情報も処理します。ゲームが Google のパスワードを求めることはありません。</p>
+<p>ウェブの削除ページで本人確認を開始すると、Google と Firebase Authentication がアカウント識別子、メールアドレス、認証情報、接続環境に関する情報を処理します。削除ページでは、既存のゲームアカウントを確認するために認証情報をメモリ内にのみ一時的に保持します。新しいアカウントの作成、ゲーム記録のダウンロードやクラウド保存は行いません。</p></section>
 <section><h2><span aria-hidden="true">03</span>手動のクラウド保存</h2>
 <p>保存・読み込み・統合を選ぶと、そのアカウントの保存データを比較用に取得します。保存を確定したときだけ、端末のプロフィール、ニックネーム、ゲーム記録、ステージ、星、レベル、コイン、アイテム、称号、報酬履歴と設定を Google Cloud Firestore のソウルリージョンに送信します。各アカウントの記録は上書きまたはゲームアカウント削除まで保管します。ゲーム記録は自動送信しません。</p></section>
 <section><h2><span aria-hidden="true">04</span>広告と更新</h2>
@@ -131,12 +137,16 @@ We announce changes and their effective dates in the app or on the public inform
 <section><h2><span aria-hidden="true">05</span>国外での処理と保管</h2>
 <p>ログインや認証の更新時、Google の Firebase Authentication は暗号化通信で認証情報を受け取り、米国で処理します。Google によると、認証用 IP ログは数週間保管され、その他の認証情報はアカウント削除の開始から稼働中のシステムとバックアップからの削除まで最長180日かかる場合があります。ログインせずゲストでも遊べます。広告や Play の情報も国外で処理される場合があり、保管期間はサービスと目的により異なります。</p></section>
 <section><h2><span aria-hidden="true">06</span>アカウントとクラウド記録の削除</h2>
-<p>マイ → アカウントとデータの管理 → ゲームアカウントを削除で、同じ Google アカウントで再認証してください。ゲームアカウントとクラウド記録が削除され、Google アカウントは残ります。アプリが使えない場合は、ゲームに使用したメールアドレスから窓口に削除を依頼できます。本人確認をお願いする場合があります。ログアウトやアンインストールだけではクラウドの記録は消えません。</p></section>
+<p><strong>アプリで削除</strong><br>「マイ → アカウントとデータの管理 → ゲームアカウントを削除」を開き、ゲームに使用した Google アカウントで再認証してください。</p>
+<p><strong>ウェブで削除</strong><br>他の端末でゲームを終了し、この文書の上部にあるリンクから削除ページを開きます。ゲームに使用した Google アカウントで本人確認を行い、対象のアカウントと削除内容を確認してから削除を確定してください。本人確認だけでは削除されません。</p>
+<p><strong>メールで依頼</strong><br>ゲームに登録したメールアドレスから窓口にご連絡ください。担当者が登録先に別途確認メールを送ります。ご自身で依頼した場合は、同じアドレスから削除に同意する旨をご返信ください。最初のメールだけでは削除しません。パスワードや Google の認証コードは送らないでください。</p>
+<p>手続きが完了するとゲームアカウントとクラウド保存データが削除されます。Google アカウントは残ります。ウェブやメールで手続きしても端末やブラウザ内の記録、書き出したファイルは遠隔で消去されません。ログアウトやアンインストールだけではクラウド保存データは消えません。</p></section>
 <section><h2><span aria-hidden="true">07</span>ログアウトと端末内の記録の削除 · 1.8.0 以降</h2>
 <p>Android アプリでログアウトまたはゲームアカウントの削除を完了すると、このアプリ内の該当アカウントと通常のゲストのゲーム記録を消去し、新しいゲストで始めます。以前の共有記録とゲスト用コピー、言語とサウンドの設定は残ります。ログアウトやアカウント削除で端末ごとの広告報酬の回数はリセットされません。他の端末、ブラウザの記録や以前のバージョンで出力したファイルは遠隔で消去しません。端末の記録は Android のアプリデータやブラウザのサイトデータを消去すると削除できます。過去に出力したファイルは保存先で削除してください。
 ログアウトやゲームアカウントの削除後も、端末内の識別子と広告報酬の受取回数が残る場合があります。Android でアプリのデータを消去するとこれらの情報も削除されます。</p></section>
 <section><h2><span aria-hidden="true">08</span>保存と削除の方法</h2>
-<p>運営者はゲームアカウントとクラウドの記録の管理に Google の Firebase Authentication と Cloud Firestore を使用します。認証とクラウドへの通信は暗号化し、クラウドの記録へのアクセスをアカウントごとに制限します。削除処理が完了すると対象のゲームアカウントと保存文書を削除します。端末やブラウザ内の記録はご自身で消去するまで残る場合があります。</p></section>
+<p>運営者はゲームアカウントとクラウドの記録の管理に Google の Firebase Authentication と Cloud Firestore を使用します。認証とクラウドへの通信は暗号化し、クラウドの記録へのアクセスをアカウントごとに制限します。削除処理が完了すると対象のゲームアカウントと保存文書を削除します。端末やブラウザ内の記録はご自身で消去するまで残る場合があります。</p>
+<p>クラウド保存データがあれば先に消去し、その後にゲームアカウントを削除します。保存データだけが削除された場合は、同じアカウントで再試行してください。結果を確認できない場合は窓口にお問い合わせください。</p></section>
 <section><h2><span aria-hidden="true">09</span>お問い合わせと不具合報告</h2>
 <p>ご自身で送信したメールアドレス、本文、任意の利用環境情報は回答と問題解決のみに使用します。対応後、法令上の保存義務がある場合を除き速やかに削除します。パスワード、認証コード、ゲームの記録ファイルは送らないでください。</p></section>
 <section><h2><span aria-hidden="true">10</span>利用者の権利と広告設定</h2>
@@ -169,11 +179,12 @@ We announce changes and their effective dates in the app or on the public inform
 <h1 id="title-ko">개인정보처리방침</h1>
 <p class="summary">티지앰지(TJ&amp;MJ)는 가벼운 오락실(com.tjm.lightdayarcade)을 운영합니다. 게스트로도 게임을 즐길 수 있으며 Google 로그인과 클라우드 저장은 선택 사항입니다.</p>
 </div>
-<aside class="version"><strong>사용 중인 버전을 확인하세요</strong><p>1.6.3 등 로그인 기능이 없는 버전은 게임 기록을 기기에 저장합니다. Google 로그인과 수동 클라우드 저장, 게임 계정 삭제는 해당 기능이 있는 Android 버전에서만 사용할 수 있습니다.</p><p>1.7.x에서는 게스트와 로그인한 사용자가 기기 기록을 공유합니다. 로그아웃하거나 게임 계정을 삭제해도 기기 기록과 내보낸 파일은 남습니다.</p><p>1.8.0부터는 게스트와 Google 계정별로 기기 기록을 분리합니다. 이전 공용 기록은 게스트 사본으로 열 수 있으며 Google 계정으로 옮길 수 없습니다. 파일 백업·복원 기능은 제공하지 않습니다.</p><a href="lightday-arcade-delete.html#ko">게임 계정 삭제 요청</a></aside>
+<aside class="version"><strong>사용 중인 버전을 확인하세요</strong><p>1.6.3 등 로그인 기능이 없는 버전은 기기에만 게임 기록을 저장합니다. 지원되는 Android 버전에서는 Google 로그인, 수동 클라우드 저장과 앱 내 계정 삭제를 이용할 수 있습니다. 앱을 지웠더라도 웹에서 기존 게임 계정을 삭제하거나 이메일로 요청할 수 있습니다.</p><p>1.7.x에서는 게스트와 로그인한 사용자가 기기 기록을 공유합니다. 로그아웃하거나 게임 계정을 삭제해도 기기 기록과 내보낸 파일은 남습니다.</p><p>1.8.0부터는 게스트와 Google 계정별로 기기 기록을 분리합니다. 이전 공용 기록은 게스트 사본으로 열 수 있으며 Google 계정으로 옮길 수 없습니다. 파일 백업·복원 기능은 제공하지 않습니다.</p><a href="lightday-arcade-delete.html#ko">게임 계정 삭제 및 이메일 요청</a></aside>
 <div class="paper"><section><h2><span aria-hidden="true">01</span>이 기기에 남는 기록</h2>
 <p>진행 상황, 점수, 닉네임, 즐겨찾기, 코인, 아이템, 보상 내역과 설정을 기기 또는 브라우저에 저장합니다. Android 앱은 1.8.0부터 기기 내 식별자로 게스트와 각 Google 계정의 게임 기록을 분리합니다. 앱과 웹 브라우저의 기록도 별개입니다. 업데이트 전 계정을 확인할 수 없는 기록은 별도로 보존하며 Google 계정에 연결하지 않습니다.</p></section>
-<section><h2><span aria-hidden="true">02</span>Google 로그인</h2>
-<p>Android 앱에서 로그인하면 Google과 Firebase Authentication이 계정 식별자, 이메일, Google이 제공하는 기본 프로필과 인증 정보를 계정 생성 및 로그인 유지에 사용합니다. 인증과 부정 이용 방지에는 IP 주소와 접속 환경 정보가 사용됩니다. 앱은 Google 비밀번호를 입력받지 않습니다.</p></section>
+<section><h2><span aria-hidden="true">02</span>Google 로그인과 웹 본인 확인</h2>
+<p>Android 앱에서 로그인하면 Google과 Firebase Authentication이 계정 식별자, 이메일, Google이 제공하는 기본 프로필과 인증 정보를 계정 생성 및 로그인 유지에 사용합니다. 인증과 부정 이용 방지에는 IP 주소와 접속 환경 정보가 사용됩니다. 앱은 Google 비밀번호를 입력받지 않습니다.</p>
+<p>웹에서 계정 삭제를 위해 본인 확인을 시작하면 Google과 Firebase Authentication이 계정 식별자, 이메일, 인증 정보와 접속 환경 정보를 처리합니다. 삭제 페이지는 기존 게임 계정을 확인하기 위해 인증 정보를 메모리에서만 일시적으로 사용합니다. 새 계정을 만들거나 게임 기록을 내려받거나 클라우드에 저장하지 않습니다.</p></section>
 <section><h2><span aria-hidden="true">03</span>수동 클라우드 저장</h2>
 <p>저장·불러오기·합치기를 누르면 해당 계정의 저장본을 조회해 비교합니다. 저장을 확정할 때만 기기 프로필과 닉네임, 게임 기록, 단계, 별, 레벨, 코인, 아이템, 칭호, 보상 내역, 설정을 Google Cloud Firestore 서울 리전에 전송합니다. 계정별 저장본은 덮어쓰거나 게임 계정을 삭제할 때까지 유지합니다. 게임 기록은 자동으로 업로드되지 않습니다.</p></section>
 <section><h2><span aria-hidden="true">04</span>광고와 업데이트</h2>
@@ -181,12 +192,16 @@ We announce changes and their effective dates in the app or on the public inform
 <section><h2><span aria-hidden="true">05</span>국외 처리와 보관</h2>
 <p>로그인과 인증 갱신 시 Google의 Firebase Authentication은 암호화된 연결로 인증 정보를 받아 미국에서 처리합니다. Google은 인증 IP 기록을 수 주간 보관하며, 기타 인증 정보는 계정 삭제를 시작한 뒤 운영 및 백업 시스템에서 제거되기까지 최대 180일이 걸릴 수 있다고 안내합니다. 로그인을 원하지 않으면 게스트로 이용할 수 있습니다. 광고 및 Play 관련 정보도 국외에서 처리될 수 있고 보관 기간은 서비스와 목적에 따라 다릅니다.</p></section>
 <section><h2><span aria-hidden="true">06</span>계정과 클라우드 기록 삭제</h2>
-<p>마이 → 계정 및 데이터 관리 → 게임 계정 삭제에서 같은 Google 계정으로 다시 인증하세요. 게임 계정과 클라우드 저장본이 삭제됩니다. Google 계정은 유지됩니다. 앱을 사용할 수 없으면 게임에 사용한 이메일 주소로 고객센터에 삭제를 요청하세요. 본인 확인이 필요할 수 있습니다. 로그아웃이나 앱 삭제만으로는 클라우드 기록이 지워지지 않습니다.</p></section>
+<p><strong>앱에서 직접 삭제</strong><br>마이 → 계정 및 데이터 관리 → 게임 계정 삭제에서 게임에 사용한 Google 계정으로 다시 인증하세요.</p>
+<p><strong>웹에서 직접 삭제</strong><br>다른 기기에서 게임을 닫고 이 문서 상단의 삭제 페이지를 여세요. 게임에 사용한 Google 계정으로 본인 확인을 마친 뒤 대상 계정과 삭제 범위를 확인하고 최종 삭제를 선택하세요. 인증만으로는 삭제되지 않습니다.</p>
+<p><strong>이메일로 요청</strong><br>게임에 등록한 주소로 고객센터에 요청을 보내세요. 담당자가 등록된 주소로 별도의 확인 메일을 보냅니다. 본인이 요청했다면 같은 주소에서 삭제 의사를 회신하세요. 요청 메일만으로는 삭제하지 않습니다. 비밀번호나 Google 인증 코드는 보내지 마세요.</p>
+<p>처리가 끝나면 게임 계정과 클라우드 저장본이 삭제되고 Google 계정은 유지됩니다. 웹이나 이메일로 삭제해도 기기와 브라우저의 기록이나 내보낸 파일은 원격으로 지워지지 않습니다. 로그아웃하거나 앱을 지워도 클라우드 저장본은 남습니다.</p></section>
 <section><h2><span aria-hidden="true">07</span>로그아웃과 기기 기록 삭제 · 1.8.0 이상</h2>
 <p>Android 앱에서 로그아웃하거나 게임 계정 삭제를 완료하면 이 앱에 있는 해당 계정과 일반 게스트의 게임 기록을 지우고 새 게스트로 시작합니다. 이전 공용 기록과 게스트 사본, 언어와 소리 설정은 유지합니다. 기기별 광고 보상 횟수는 로그아웃이나 계정 삭제로 초기화되지 않습니다. 다른 기기와 웹의 기록, 이전 버전에서 내보낸 파일은 원격으로 지우지 않습니다. 기기 기록은 Android 앱 데이터나 브라우저 사이트 데이터를 지워 삭제할 수 있습니다. 이전에 내보낸 파일은 저장한 위치에서 직접 삭제하세요.
 로그아웃이나 게임 계정 삭제 후에도 기기 내 식별자와 광고 보상 횟수는 남을 수 있습니다. Android에서 앱 데이터를 지우면 이 정보도 삭제됩니다.</p></section>
 <section><h2><span aria-hidden="true">08</span>보관과 삭제 방법</h2>
-<p>운영자는 게임 계정과 클라우드 기록을 관리하기 위해 Google의 Firebase Authentication 및 Cloud Firestore를 사용합니다. 인증과 클라우드 전송은 암호화된 연결을 사용하며, 클라우드 게임 기록은 로그인한 계정에 따라 접근을 제한합니다. 삭제 요청이 처리되면 해당 게임 계정과 저장 문서를 삭제합니다. 기기와 브라우저에만 있는 기록은 직접 지울 때까지 남을 수 있습니다.</p></section>
+<p>운영자는 게임 계정과 클라우드 기록을 관리하기 위해 Google의 Firebase Authentication 및 Cloud Firestore를 사용합니다. 인증과 클라우드 전송은 암호화된 연결을 사용하며, 클라우드 게임 기록은 로그인한 계정에 따라 접근을 제한합니다. 삭제 요청이 처리되면 해당 게임 계정과 저장 문서를 삭제합니다. 기기와 브라우저에만 있는 기록은 직접 지울 때까지 남을 수 있습니다.</p>
+<p>클라우드 저장본이 있으면 먼저 지운 뒤 해당 게임 계정을 삭제합니다. 저장본만 삭제되었다면 같은 계정으로 다시 시도하세요. 완료 여부를 확인할 수 없으면 고객센터에 문의하세요.</p></section>
 <section><h2><span aria-hidden="true">09</span>문의와 오류 신고</h2>
 <p>메일 앱에서 이용자가 직접 보낸 이메일 주소, 문의 내용과 선택한 환경 정보는 답변과 문제 해결에만 사용합니다. 처리가 끝나면 법령상 보존할 의무가 있는 경우를 제외하고 지체 없이 삭제합니다. 비밀번호, 인증 코드, 게임 기록 파일은 보내지 마세요.</p></section>
 <section><h2><span aria-hidden="true">10</span>권리 행사와 광고 설정</h2>

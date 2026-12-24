@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10111d">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-ahgNwCQIfsBsQUR6rS703+sxYBH4iAoQZrIuWBu0AYA=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; connect-src https://accounts.google.com/gsi/ https://identitytoolkit.googleapis.com https://firestore.googleapis.com; img-src data: https://accounts.google.com https://lh3.googleusercontent.com">
 <meta name="description" content="가벼운 오락실 게임 계정과 클라우드 기록 삭제 요청 방법 · Light Arcade: Mini Games account deletion · ライトアーケードのゲームアカウント削除">
 <title>게임 계정 삭제 요청 · 가벼운 오락실</title>
 <style>
@@ -65,6 +66,82 @@ article{scroll-margin-block-start:14rem}
 .version p{margin:.6em 0 0}
 .version a{display:inline-block;padding-block:.48rem;font-weight:650}
 @media print{.version,.version strong,.version summary{color:#111;background:white}}
+:root{--soft:#bcbfda;--mint:#7ee8c9}
+body{background:radial-gradient(ellipse 70% 22% at 52% 15%,#20213a55,transparent),#10111d}
+main{max-width:860px}
+header .wrap{max-width:860px}
+.intro{padding:28px 0 24px}
+.intro h1{font-weight:850}
+.intro p{margin-top:7px}
+.intro .art{width:106px}
+.options{margin-bottom:22px}
+.options h2{font-size:1.09rem}
+.options section{padding:22px;background:#1a1b2c}
+.options .draft{background:#30334d;color:#ffe49a;border:1px solid #474c6b}
+.options .draft:hover,.muted:hover{background:#3f425e}
+.alternatives{font-size:1.17rem;margin:29px 0 13px}
+#flow{border:1px solid #4a4b71;background:linear-gradient(123deg,#242542,#1b1d31 74%);padding:clamp(20px,3.6vw,32px);box-shadow:inset 0 1px #ffffff0c}
+.lead{display:flex;gap:11px;align-items:center;margin-bottom:18px}
+.lead h2{margin:0;color:var(--ink);font-size:1.34rem}
+.lead svg{stroke:var(--mint);width:25px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.trail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:0;margin:0 0 20px}
+.trail li{padding:10px 2px 0;display:flex;gap:7px;align-items:baseline;font-size:.93rem;border-top:3px solid #454762;color:var(--soft);line-height:1.4;font-weight:650;margin:0}
+.trail li:before{position:static;display:inline;background:none;width:auto;height:auto;color:inherit;font-size:.83rem;flex:none;font-weight:800;font-variant-numeric:tabular-nums;content:'0' counter(steps)}
+.trail li[aria-current]{color:var(--gold);border-color:var(--gold)}
+.trail li.visited,#flow[data-state=success] .trail li{color:var(--mint);border-color:var(--mint)}
+#flow button,dialog button{cursor:pointer;font:inherit;line-height:1.45;font-weight:750;text-align:center;border:0;border-radius:12px;min-height:47px;padding:13px 19px;white-space:normal;max-width:100%}
+#flow button:disabled,dialog button:disabled{background:#393c54;color:#afb3d3;cursor:default}
+.action{background:var(--gold);color:#231e10}
+.action:not(:disabled):hover{background:#ffdf88}
+#begin,#review{margin:19px 0 0;min-width:46%}
+#before p:first-child,#scope{color:#eeeffd}
+.muted{color:#e3e6ff;background:#34364e}
+#flow #reset{display:block;margin:16px 0 0;padding:9px 14px;font-size:.92rem}
+#local{margin:15px 0 0;padding:14px 16px;background:#15162a;border-radius:12px}
+#official,.note a{color:#b9dcff;text-decoration:underline;text-underline-offset:3px}
+#official{display:inline-block;padding-top:8px}
+.detail,.caution{font-size:.91rem;line-height:1.62;color:var(--soft)}
+.detail{margin-top:13px}
+.caution{border-top:1px solid #3e4159;margin-top:17px;padding-top:15px}
+#status:not([hidden]){font-size:1rem;color:var(--ink);outline:none;margin-bottom:0}
+#flow[data-state=error] #status{color:#ffd2d1;background:#41263880;padding:14px 16px;border-radius:12px}
+#flow[data-state=success] #status{font-weight:700;text-align:center}
+#flow[data-state=removing] #status:before,#flow[data-state=checking] #status:before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #a3aada;border-right-color:transparent;vertical-align:middle;margin-right:10px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important}}
+#picker{margin-top:17px;min-height:44px;max-width:100%}
+#complete{font-size:1.6rem;font-weight:750;text-align:center;color:var(--mint);background:#1a413e;width:48px;line-height:48px;border-radius:50%;margin:18px auto 10px}
+.identity{padding:13px 17px;background:#10112499;border-radius:12px;margin-bottom:18px}
+.caption{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:.9rem;color:var(--soft)}
+.timer{font-variant-numeric:tabular-nums;color:var(--mint)}
+bdi{display:block;overflow-wrap:anywhere;color:#ffe19f;font-weight:700;font-size:1.08rem;margin-top:5px}
+#account:focus{outline:0}
+#details label{display:flex;align-items:flex-start;gap:11px;cursor:pointer;font-weight:650;font-size:.95rem;padding:12px 0 0;line-height:1.55}
+#consent{margin:2px 0 0;accent-color:var(--gold);flex-shrink:0;width:20px;height:20px;cursor:pointer}
+dialog{background:#202137;color:var(--ink);border-radius:20px;border:1px solid #585b77;padding:clamp(20px,5vw,30px);max-width:min(490px,92vw);width:100%;box-sizing:border-box;max-height:90dvh}
+dialog::backdrop{background:#070916cd;backdrop-filter:blur(3px)}
+dialog p{font-size:.97rem;margin-top:12px;color:var(--dim)}
+.confirmRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.confirmRow button{flex:auto}
+#confirm{background:#ff9e9c;color:#391219}
+#confirm:hover:not(:disabled){background:#ffbfbb}
+#flow[hidden],#flow [hidden],dialog:not([open]){display:none!important}
+@media(max-width:580px){
+  .intro{padding-top:23px;padding-bottom:18px;gap:5px}
+  .intro .art{display:block;width:68px}
+  .intro h1{font-size:1.5rem}
+  .intro p{font-size:.92rem}
+  .trail{gap:6px}
+  .trail li{display:block;font-size:.8rem;padding:7px 0 0}
+  .trail li:before{display:block;font-size:.72rem;margin-bottom:2px}
+  .options section,#flow{padding:18px}
+  #flow button,.confirmRow button{width:100%}
+  #before p,#scope,#details label{font-size:.95rem}
+  .lead h2{font-size:1.21rem}
+  nav a{padding:8px 11px}
+  .detail,.caution,#before p.detail{font-size:.86rem}
+}
+@media(max-width:359px){.intro .art{display:none}.options section,#flow{padding:15px}.lead{gap:7px}}
 </style>
 </head>
 <body>
@@ -132,22 +209,58 @@ article{scroll-margin-block-start:14rem}
 </div>
 </header>
 <main class="wrap">
+<section id="flow" aria-labelledby="heading" hidden data-state="start">
+<div class="lead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z"/><path d="m8 12 3 3 5-6"/></svg><h2 id="heading"></h2></div>
+<ol class="trail" role="list"><li></li><li></li><li></li></ol>
+<div id="before">
+<p data-t="info"></p>
+<button type="button" class="action" id="begin" data-t="go" hidden></button>
+<div id="local" hidden><p data-t="local"></p><a id="official" rel="noopener noreferrer" target="_blank" data-t="localLink"></a></div>
+<p class="detail" data-t="private"></p>
+</div>
+<div id="complete" hidden aria-hidden="true">✓</div>
+<p id="status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+<div id="picker" hidden></div>
+<div id="details" hidden>
+<div class="identity">
+<div class="caption"><span data-t="accountLabel"></span><span class="timer"><span data-t="limit"></span> <span id="time"></span></span></div>
+<bdi dir="ltr" id="account" tabindex="-1"></bdi>
+</div>
+<p id="scope"></p>
+<label for="consent"><input type="checkbox" id="consent" autocomplete="off"><span data-t="consent"></span></label>
+<button type="button" id="review" class="action" data-t="review" disabled></button>
+</div>
+<button type="button" id="reset" class="muted" hidden></button>
+<p class="caution" data-t="caution"></p>
+</section>
+<dialog id="question" aria-labelledby="dialogTitle" aria-describedby="again modalScope dialogNote">
+<h2 id="dialogTitle" data-t="dialogTitle"></h2>
+<bdi dir="ltr" id="again"></bdi>
+<p id="modalScope"></p><p id="dialogNote" data-t="dialogNote"></p>
+<div class="confirmRow">
+<button type="button" class="muted" id="back" data-t="back" autofocus></button>
+<button type="button" class="action" id="confirm" data-t="confirm" disabled></button>
+</div>
+</dialog>
+
 <article id="ko" lang="ko" data-name="가벼운 오락실">
 <div class="intro">
-<div><h1>게임 계정 삭제 요청</h1><p>앱에 삭제 메뉴가 없거나 설치하지 않은 경우에도 아래 이메일로 요청할 수 있습니다. 요청을 확인한 뒤 필요한 본인 확인 절차와 처리 일정을 안내합니다.</p></div>
+<div><h1>게임 계정 삭제</h1><p>게임 계정과 클라우드 저장본을 삭제합니다. Google 계정은 그대로 유지됩니다.</p></div>
 <svg aria-hidden="true" class="art" viewBox="0 0 98 74"><use href="#mascot" x="12" y="1" width="72" height="72"/><path fill="#ffcf49" d="M5 17h3v4h4v3H8v4H5v-4H1v-3h4zm84 26h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/><path fill="#aa9efc" d="M85 3h3v3h3v3h-3v3h-3V9h-3V6h3zM7 55h4v4H7z"/></svg>
 </div>
+<noscript><p class="version">브라우저에서 자바스크립트를 켜거나 아래 이메일 또는 앱을 이용하세요.</p></noscript>
+<h2 class="alternatives">다른 방법으로 삭제하기</h2>
 <div class="options">
 <section>
 <h2><svg aria-hidden="true"><use href="#mail"/></svg>이메일로 요청하기</h2>
-<p>게임에 사용한 <strong>Google 계정의 이메일 주소</strong>로 메일을 보내 주세요. 게임 계정과 클라우드 기록을 삭제해 달라고 적어 주세요.</p>
+<p>게임에 등록한 이메일 주소로 고객센터에 요청을 보내세요. 담당자가 등록된 주소로 별도의 확인 메일을 보냅니다. 직접 요청하셨다면 같은 주소에서 삭제에 동의한다고 회신해 주세요. 확인 후 담당자가 처리합니다.</p>
 <div class="contact">
 <span class="address" dir="ltr">jscmik01@gmail.com</span>
 <button type="button" class="copy" hidden data-success="주소를 복사했습니다." data-fallback="주소를 선택했습니다. 직접 복사해 주세요."><svg aria-hidden="true"><use href="#copy"/></svg>주소 복사</button>
 </div>
 <p role="status"></p>
 <a class="draft" href="mailto:jscmik01@gmail.com?subject=%EA%B0%80%EB%B2%BC%EC%9A%B4%20%EC%98%A4%EB%9D%BD%EC%8B%A4%20%EA%B2%8C%EC%9E%84%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD&amp;body=%EC%9D%B4%20%EC%9D%B4%EB%A9%94%EC%9D%BC%20%EC%A3%BC%EC%86%8C%EB%A1%9C%20%EB%A1%9C%EA%B7%B8%EC%9D%B8%ED%95%9C%20%EA%B0%80%EB%B2%BC%EC%9A%B4%20%EC%98%A4%EB%9D%BD%EC%8B%A4%20%EA%B2%8C%EC%9E%84%20%EA%B3%84%EC%A0%95%EA%B3%BC%20%EC%97%B0%EA%B2%B0%EB%90%9C%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EC%A0%80%EC%9E%A5%20%EA%B8%B0%EB%A1%9D%EC%9D%84%20%EC%82%AD%EC%A0%9C%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94."><svg aria-hidden="true"><use href="#mail"/></svg>삭제 요청 메일 작성</a>
-<p class="note">메일을 확인하고 직접 전송해 주세요. 비밀번호나 인증 코드는 보내지 마세요.</p>
+<p class="note">직접 요청하지 않았다면 회신하지 마세요. 비밀번호나 Google 인증 코드를 보내지 마세요.</p>
 </section>
 <section>
 <h2><svg aria-hidden="true"><use href="#phone"/></svg>앱에서 삭제하기</h2>
@@ -159,27 +272,29 @@ article{scroll-margin-block-start:14rem}
 <div class="version"><strong>버전별 안내</strong><p>1.7.x에서는 게스트와 로그인한 사용자가 기기 기록을 공유합니다. 로그아웃하거나 게임 계정을 삭제해도 기기 기록과 내보낸 파일은 남습니다.</p><p>로그아웃이나 게임 계정 삭제 후에도 기기 내 식별자와 광고 보상 횟수는 남을 수 있습니다. Android에서 앱 데이터를 지우면 이 정보도 삭제됩니다.</p></div>
 <dl class="scope">
 <div><dt>삭제되는 데이터</dt><dd>이 게임의 Firebase 계정과 클라우드 저장본을 삭제합니다. 삭제 후에는 되돌릴 수 없습니다. 저장본에는 닉네임, 점수, 단계, 별, 코인과 아이템 정보가 포함됩니다. 클라우드 기록만 삭제됐다는 안내가 뜨면 같은 계정으로 다시 시도하세요.</dd></div>
-<div><dt>그대로 남는 데이터</dt><dd>Google 계정은 유지됩니다. Android 1.8.0 이상에서 앱을 통해 직접 삭제를 완료하면 이 앱에 있는 해당 계정과 일반 게스트의 기록도 지워집니다. 이전 공용 기록과 게스트 사본은 이 앱에 남습니다. 다른 기기나 웹의 기록, 이전에 내보낸 파일은 원격으로 지워지지 않습니다. 메일로 삭제를 요청한 경우에도 기기 기록은 직접 지워 주세요.</dd></div>
+<div><dt>그대로 남는 데이터</dt><dd>Google 계정은 유지됩니다. Android 1.8.0 이상에서 앱을 통해 직접 삭제를 완료하면 이 앱에 있는 해당 계정과 일반 게스트의 기록도 지워집니다. 이전 공용 기록과 게스트 사본은 이 앱에 남습니다. 다른 기기나 웹의 기록, 이전에 내보낸 파일은 원격으로 지워지지 않습니다. 웹이나 메일로 삭제한 경우에도 기기 기록은 직접 지워 주세요.</dd></div>
 </dl>
 <p class="note">메일을 보낸 즉시 삭제되지는 않습니다. 처리 전에 본인 확인을 요청할 수 있습니다. Firebase Authentication은 인증 IP 기록을 수 주간 보관합니다. 계정 삭제가 시작된 뒤 기타 인증 정보가 운영 및 백업 시스템에서 제거되기까지 최대 180일이 걸릴 수 있습니다. 문의 메일은 법령상 보관 의무가 없으면 처리가 끝난 뒤 지체 없이 삭제합니다.</p>
 <p class="note"><a href="lightday-arcade.html#ko">개인정보처리방침</a> · <a href="../TermsOfUse/lightday-arcade.html#ko">이용약관</a></p>
 </article>
 <article id="en" lang="en" data-name="Light Arcade: Mini Games">
 <div class="intro">
-<div><h1>Delete your game account</h1><p>If you cannot find the deletion option or no longer have the app, you can still email us. We will explain any ownership check and the expected processing time after reviewing your request.</p></div>
+<div><h1>Delete your game account</h1><p>Remove your game account and cloud save. Your Google Account stays active.</p></div>
 <svg aria-hidden="true" class="art" viewBox="0 0 98 74"><use href="#mascot" x="12" y="1" width="72" height="72"/><path fill="#ffcf49" d="M5 17h3v4h4v3H8v4H5v-4H1v-3h4zm84 26h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/><path fill="#aa9efc" d="M85 3h3v3h3v3h-3v3h-3V9h-3V6h3zM7 55h4v4H7z"/></svg>
 </div>
+<noscript><p class="version">Enable JavaScript in your browser or use the email or in-app options below.</p></noscript>
+<h2 class="alternatives">Other ways to delete your account</h2>
 <div class="options">
 <section>
 <h2><svg aria-hidden="true"><use href="#mail"/></svg>Request by email</h2>
-<p>Email us from the <strong>Google Account linked to the game</strong>. Ask us to delete your game account and its cloud save.</p>
+<p>Send a request from the email address you use for the game. Support will send a separate confirmation email to the registered address. If you requested deletion, reply from that address to confirm. Support will process the request after verification.</p>
 <div class="contact">
 <span class="address" dir="ltr">jscmik01@gmail.com</span>
 <button type="button" class="copy" hidden data-success="Email address copied." data-fallback="Address selected. Use your device’s copy command."><svg aria-hidden="true"><use href="#copy"/></svg>Copy address</button>
 </div>
 <p role="status"></p>
 <a class="draft" href="mailto:jscmik01@gmail.com?subject=Light%20Arcade%3A%20Mini%20Games%20account%20deletion%20request&amp;body=Please%20delete%20my%20Light%20Arcade%3A%20Mini%20Games%20account%20linked%20to%20this%20email%20address%20and%20its%20cloud%20save."><svg aria-hidden="true"><use href="#mail"/></svg>Draft a deletion request</a>
-<p class="note">Review and send the email yourself. Never include passwords or verification codes.</p>
+<p class="note">If you did not request deletion, do not confirm. Never send passwords or Google verification codes.</p>
 </section>
 <section>
 <h2><svg aria-hidden="true"><use href="#phone"/></svg>Delete in the app</h2>
@@ -191,27 +306,29 @@ article{scroll-margin-block-start:14rem}
 <div class="version"><strong>Version guide</strong><p>In 1.7.x, guests and signed-in players share local progress. Signing out or deleting the game account leaves local progress and exported files on the device.</p><p>A local identifier and the ad reward counter may remain after sign-out or game account deletion. Clearing app data in Android also removes these entries.</p></div>
 <dl class="scope">
 <div><dt>What gets deleted</dt><dd>Deleting your Firebase account for this game and its cloud save is permanent. The save includes your nickname, scores, stages, stars, coins and items. If the app reports that only the cloud save was deleted, retry with the same account.</dd></div>
-<div><dt>What stays</dt><dd>Your Google Account stays active. Completing deletion in Android app version 1.8.0 or later also clears local records for that account and the regular guest in this app. Older shared progress and its guest copy remain in this app. Records on other devices, browser data and previously exported files are not erased remotely. If you request deletion by email, clear local records yourself.</dd></div>
+<div><dt>What stays</dt><dd>Your Google Account stays active. Completing deletion in Android app version 1.8.0 or later also clears local records for that account and the regular guest in this app. Older shared progress and its guest copy remain in this app. Records on other devices, browser data and previously exported files are not erased remotely. If you delete on the web or request deletion by email, clear local records yourself.</dd></div>
 </dl>
 <p class="note">Sending an email does not immediately delete your account. We may need to verify your identity first. Firebase Authentication keeps authentication IP logs for a few weeks. Once account deletion starts, removing other authentication data from live and backup systems may take up to 180 days. We delete support emails promptly after resolving the request unless retention is required by law.</p>
 <p class="note"><a href="lightday-arcade.html#en">Privacy Policy</a> · <a href="../TermsOfUse/lightday-arcade.html#en">Terms of Service</a></p>
 </article>
 <article id="ja" lang="ja" data-name="ライトアーケード">
 <div class="intro">
-<div><h1>ゲームアカウントの削除</h1><p>削除メニューがない場合やアプリを削除した場合も、メールで依頼できます。依頼を確認した後、必要な本人確認の手順と処理の見込み時期をご案内します。</p></div>
+<div><h1>ゲームアカウントの削除</h1><p>ゲームアカウントとクラウドのセーブデータを削除します。Google アカウントはそのまま使えます。</p></div>
 <svg aria-hidden="true" class="art" viewBox="0 0 98 74"><use href="#mascot" x="12" y="1" width="72" height="72"/><path fill="#ffcf49" d="M5 17h3v4h4v3H8v4H5v-4H1v-3h4zm84 26h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/><path fill="#aa9efc" d="M85 3h3v3h3v3h-3v3h-3V9h-3V6h3zM7 55h4v4H7z"/></svg>
 </div>
+<noscript><p class="version">ブラウザで JavaScript を有効にするか、下記のメールまたはアプリをご利用ください。</p></noscript>
+<h2 class="alternatives">その他の削除方法</h2>
 <div class="options">
 <section>
 <h2><svg aria-hidden="true"><use href="#mail"/></svg>メールで依頼する</h2>
-<p>ゲームのログインに使った<strong> Google アカウントのメールアドレス</strong>から、下記の宛先にゲームアカウントとクラウドデータの削除を依頼してください。</p>
+<p>ゲームに登録したメールアドレスからご依頼ください。サポートから登録先に確認メールを別途お送りします。ご自身で依頼した場合は、同じアドレスから削除に同意する旨をご返信ください。確認後、担当者が処理します。</p>
 <div class="contact">
 <span class="address" dir="ltr">jscmik01@gmail.com</span>
 <button type="button" class="copy" hidden data-success="宛先をコピーしました。" data-fallback="宛先を選択しました。手動でコピーしてください。"><svg aria-hidden="true"><use href="#copy"/></svg>宛先をコピー</button>
 </div>
 <p role="status"></p>
 <a class="draft" href="mailto:jscmik01@gmail.com?subject=%E3%83%A9%E3%82%A4%E3%83%88%E3%82%A2%E3%83%BC%E3%82%B1%E3%83%BC%E3%83%89%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E5%89%8A%E9%99%A4%E4%BE%9D%E9%A0%BC&amp;body=%E3%81%93%E3%81%AE%E3%83%A1%E3%83%BC%E3%83%AB%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%A7%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%97%E3%81%9F%E3%83%A9%E3%82%A4%E3%83%88%E3%82%A2%E3%83%BC%E3%82%B1%E3%83%BC%E3%83%89%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%81%A8%E3%80%81%E7%B4%90%E3%81%A5%E3%81%8F%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%81%AE%E3%82%BB%E3%83%BC%E3%83%96%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E5%89%8A%E9%99%A4%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82"><svg aria-hidden="true"><use href="#mail"/></svg>削除依頼メールを作成</a>
-<p class="note">内容を確認し、ご自身で送信してください。パスワードや認証コードは送らないでください。</p>
+<p class="note">心当たりのない確認メールには返信しないでください。パスワードや Google の認証コードは送らないでください。</p>
 </section>
 <section>
 <h2><svg aria-hidden="true"><use href="#phone"/></svg>アプリで削除する</h2>
@@ -223,67 +340,309 @@ article{scroll-margin-block-start:14rem}
 <div class="version"><strong>バージョン別のご案内</strong><p>1.7.x ではゲストとログイン中のユーザーが端末の記録を共有します。ログアウトやゲームアカウントの削除後も、端末の記録と書き出したファイルは残ります。</p><p>ログアウトやゲームアカウントの削除後も、端末内の識別子と広告報酬の受取回数が残る場合があります。Android でアプリのデータを消去するとこれらの情報も削除されます。</p></div>
 <dl class="scope">
 <div><dt>削除されるデータ</dt><dd>このゲーム用の Firebase アカウントとクラウドのセーブデータを削除します。元に戻せません。保存したニックネーム、スコア、ステージ、星、コイン、アイテムが対象です。クラウドの記録のみ削除された場合は同じアカウントで再試行してください。</dd></div>
-<div><dt>残るデータ</dt><dd>Google アカウントはそのまま使えます。Android 版 1.8.0 以降でアプリから削除を完了すると、このアプリ内の該当アカウントと通常のゲストの記録も消去します。以前の共有記録とゲスト用コピーはこのアプリに残ります。他の端末やウェブの記録、過去に出力したファイルは遠隔で消去されません。メールで依頼した場合も端末内の記録はご自身で削除してください。</dd></div>
+<div><dt>残るデータ</dt><dd>Google アカウントはそのまま使えます。Android 版 1.8.0 以降でアプリから削除を完了すると、このアプリ内の該当アカウントと通常のゲストの記録も消去します。以前の共有記録とゲスト用コピーはこのアプリに残ります。他の端末やウェブの記録、過去に出力したファイルは遠隔で消去されません。ウェブまたはメールで削除した場合も端末内の記録はご自身で削除してください。</dd></div>
 </dl>
 <p class="note">メールを送信した時点では削除されません。手続きの前に本人確認をお願いする場合があります。Firebase Authentication は認証時の IP ログを数週間保管します。アカウント削除の開始後、その他の認証情報が稼働中のシステムとバックアップから削除されるまでに最大180日かかることがあります。お問い合わせメールは法令上の保管義務がある場合を除き、対応後速やかに削除します。</p>
 <p class="note"><a href="lightday-arcade.html#ja">プライバシーポリシー</a> · <a href="../TermsOfUse/lightday-arcade.html#ja">利用規約</a></p>
 </article>
 </main>
-<footer class="wrap">Android · com.tjm.lightdayarcade</footer>
-<script>
-if (location.protocol === 'file:' && !/\/(info|TermsOfUse)\/[^/]+$/.test(location.pathname)) {
-    for (const a of document.querySelectorAll('article a[href*=".html#"]')) {
-      const target = a.getAttribute('href');
-      if (target.startsWith('../TermsOfUse/')) a.href = 'lightday-arcade-terms.html' + a.hash;
-      else if (target.startsWith('../info/')) a.href = target.slice(8);
+<footer class="wrap">Light Arcade · com.tjm.lightdayarcade</footer>
+<script>(() => {
+  'use strict';
+  // Public Firebase web configuration. All authority comes from the signed-in user.
+  const PROJECT='lightday-arcade';
+  const KEY='AIzaSyDrZMkPN8hUO5zvJDXQmg2wKGasj-rEUp8';
+  const CLIENT='504506750298-sgs92bf1qmi564ai8vtfqpqff60c0dh6.apps.googleusercontent.com';
+  const ORIGIN='https://jongposi01.github.io';
+  const PATH='/info/lightday-arcade-delete.html';
+  const DB='projects/'+PROJECT+'/databases/(default)/documents';
+  const BASE='https://firestore.googleapis.com/v1/';
+  const GIS='https://accounts.google.com/gsi/client';
+  const AUTH='https://identitytoolkit.googleapis.com/v1/accounts:';
+  const LANG={"ko":{"heading":"웹에서 직접 삭제하기","steps":["본인 확인","삭제 범위 확인","최종 확인"],"info":"다른 기기에서 가벼운 오락실을 모두 닫고 게임에 사용한 Google 계정을 선택하세요. 본인 확인만으로는 삭제되지 않습니다.","caution":"웹에서는 휴대폰이나 브라우저의 기록, 내보낸 파일을 지울 수 없습니다. 필요한 경우 기기에서 따로 삭제하세요.","go":"Google 본인 확인 시작","preparing":"Google 로그인 버튼을 준비하고 있습니다.","ready":"아래 Google 버튼에서 게임에 사용한 계정을 선택하세요. 창이 열리지 않으면 팝업을 허용하거나 이메일로 요청하세요.","local":"웹 본인 확인은 공식 HTTPS 페이지를 브라우저에서 직접 열 때만 사용할 수 있습니다. 아래 이메일 또는 앱에서도 삭제를 요청할 수 있습니다.","localLink":"공식 삭제 페이지로 이동","checking":"기존 게임 계정과 클라우드 저장 여부를 확인하고 있습니다.","private":"본인 확인을 시작하면 Google과 Firebase가 로그인 정보를 처리합니다. 게임 내용은 불러오거나 저장하지 않습니다.","accountLabel":"확인된 Google 계정","withSave":"이 계정과 클라우드에 저장된 진행 기록, 별, 코인, 아이템을 영구 삭제합니다.","withoutSave":"클라우드 저장본이 없습니다. 이 게임 계정만 영구 삭제됩니다.","limit":"남은 인증 시간","consent":"위 계정이 맞으며 게임 계정과 저장 기록을 복구할 수 없음을 확인했습니다.","review":"삭제 전 최종 확인","reset":"취소하고 처음으로","dialogTitle":"이 게임 계정을 영구 삭제할까요?","dialogNote":"다시 로그인해도 삭제한 기록은 돌아오지 않습니다. Google 계정은 삭제되지 않습니다.","back":"돌아가기","confirm":"게임 계정 영구 삭제","removing":"삭제를 처리하고 있습니다. 이 창을 닫거나 새로고침하지 마세요.","success":"게임 계정과 연결된 클라우드 저장본을 삭제했습니다. Google 계정과 기기 내 기록은 유지됩니다.","successEmpty":"게임 계정을 삭제했습니다. 클라우드 저장본은 없었습니다. Google 계정과 기기 내 기록은 유지됩니다.","expired":"본인 확인 시간이 지났습니다. 처음부터 다시 확인하세요.","unknown":"선택한 Google 계정의 기존 게임 계정을 찾지 못했습니다. 게임에 사용한 계정을 다시 확인하세요.","blocked":"Google 본인 확인을 시작할 수 없습니다. 일반 브라우저에서 다시 열거나 아래 이메일로 요청하세요.","denied":"계정 소유자 또는 접근 권한을 확인하지 못해 중단했습니다. 같은 Google 계정으로 다시 확인하거나 이메일로 요청하세요.","changed":"저장본이 바뀌어 삭제를 중단했습니다. 다른 기기에서 게임을 닫고 처음부터 다시 확인하세요.","partial":"클라우드 저장본은 삭제했지만 게임 계정 삭제가 완료되지 않았습니다. 같은 계정으로 다시 확인하거나 고객센터로 문의하세요.","uncertain":"게임 계정 삭제 결과를 확인할 수 없습니다. 저장본은 이미 삭제되었을 수 있습니다. 새로 로그인하지 말고 아래 이메일로 처리 결과를 문의하세요.","cloudUnknown":"클라우드 저장본 삭제 결과를 확인할 수 없어 계정 삭제를 중단했습니다. 같은 계정으로 다시 확인하세요.","authFailed":"게임 계정을 지우지 못했습니다. 같은 계정으로 다시 인증하거나 아래 이메일로 요청하세요.","bad":"본인 확인이나 저장 상태 확인을 완료하지 못했습니다. 연결을 확인한 뒤 다시 시도하세요.","slow":"요청이 많습니다. 잠시 후 다시 확인하거나 이메일을 이용하세요.","other":"다른 기기에서 저장본이 다시 생성됐습니다. 계정 삭제를 중단했습니다. 모든 기기에서 게임을 닫고 다시 확인하세요.","reload":"다시 시작","done":"삭제 완료","unexpected":"기존 게임 계정으로 확인되지 않아 삭제를 중단했습니다. 아래 이메일로 고객센터에 문의해 주세요."},"en":{"heading":"Delete on the web","steps":["Verify identity","Review data","Confirm"],"info":"Close Light Arcade on all devices. Choose the Google Account you use for the game. Verifying your identity alone will not delete anything.","caution":"This page cannot erase records on your devices, browser data or exported files. Remove those separately on each device.","go":"Start verification with Google","preparing":"Preparing the Google sign-in button…","ready":"Use the Google button below to choose your game account. If the window does not open, allow pop-ups or request deletion by email.","local":"Web verification is available only on the official HTTPS page opened directly in your browser. You can also use the email or in-app options below.","localLink":"Open the official deletion page","checking":"Checking your existing game account and whether you have a cloud save…","private":"Google and Firebase process sign-in information when you start verification. This page does not load or save gameplay data.","accountLabel":"Verified Google Account","withSave":"Your game account and cloud save, including progress, stars, coins and items, will be permanently deleted.","withoutSave":"No cloud save was found. Only your game account will be permanently deleted.","limit":"Time left","consent":"I checked the account above and understand that my game account and deleted progress cannot be recovered.","review":"Review before deleting","reset":"Cancel and start over","dialogTitle":"Permanently delete this game account?","dialogNote":"Signing in again will not restore deleted progress. Your Google Account will stay active.","back":"Go back","confirm":"Permanently delete game account","removing":"Deleting your account. Keep this page open and do not refresh.","success":"Your game account and cloud save have been deleted. Your Google Account and local records remain.","successEmpty":"Your game account has been deleted. There was no cloud save. Your Google Account and local records remain.","expired":"Verification expired. Start again to verify your account.","unknown":"No existing game account was found for this sign-in. Check which Google Account you used to play.","blocked":"Google verification is unavailable. Try a standard browser or request deletion by email below.","denied":"Account ownership or permissions could not be verified. Verify with the same Google Account or contact support.","changed":"Your cloud save changed. Deletion stopped. Close the game on all devices and start again.","partial":"Your cloud save was deleted, but your game account could not be removed. Verify again with the same account or contact support.","uncertain":"We could not confirm whether your account was deleted. The cloud save may already be gone. Contact support below before signing in again.","cloudUnknown":"We could not confirm whether your cloud save was deleted. Account deletion stopped. Verify again with the same account.","authFailed":"Game account deletion failed. Verify with the same account or request help by email.","bad":"We could not verify your identity or check your save. Check your connection and try again.","slow":"Too many requests. Try again later or use email.","other":"Another device recreated the cloud save. Account deletion stopped. Close the game on all devices and check again.","reload":"Start again","done":"Deletion complete","unexpected":"We could not confirm an existing game account. No deletion was attempted. Contact support by email below."},"ja":{"heading":"ウェブで削除する","steps":["本人確認","削除内容","最終確認"],"info":"すべての端末でライトアーケードを閉じてから、ゲームで使用した Google アカウントを選択してください。本人確認だけでは削除されません。","caution":"端末やブラウザの記録、書き出したファイルはこのページから削除できません。必要に応じて各端末で削除してください。","go":"Google で本人確認を開始","preparing":"Google のログインボタンを準備しています。","ready":"下の Google ボタンからゲームで使用したアカウントを選択してください。画面が開かない場合はポップアップを許可するか、メールでご依頼ください。","local":"ウェブでの本人確認は公式の HTTPS ページをブラウザで直接開いた場合に限り利用できます。下記のメールやアプリでも削除できます。","localLink":"公式の削除ページを開く","checking":"既存のゲームアカウントとクラウドの保存状況を確認しています。","private":"本人確認を開始すると、Google と Firebase がログイン情報を処理します。ゲームの内容の読み込みや保存は行いません。","accountLabel":"本人確認済みの Google アカウント","withSave":"ゲームアカウントと、クラウドに保存された進行状況、星、コイン、アイテムを完全に削除します。","withoutSave":"クラウドのセーブデータはありません。ゲームアカウントのみを完全に削除します。","limit":"本人確認の残り時間","consent":"上記のアカウントに間違いがなく、ゲームアカウントと削除した記録を復元できないことを確認しました。","review":"削除前の最終確認","reset":"キャンセルして最初に戻る","dialogTitle":"このゲームアカウントを完全に削除しますか？","dialogNote":"再度ログインしても削除した記録は戻りません。Google アカウントは削除されません。","back":"戻る","confirm":"ゲームアカウントを完全に削除","removing":"削除中です。このページを閉じたり再読み込みしたりしないでください。","success":"ゲームアカウントとクラウドのセーブデータを削除しました。Google アカウントと端末の記録は残ります。","successEmpty":"ゲームアカウントを削除しました。クラウドのセーブデータはありませんでした。Google アカウントと端末の記録は残ります。","expired":"本人確認の有効期限が切れました。最初からやり直してください。","unknown":"この Google アカウントに対応するゲームアカウントが見つかりません。ゲームで使用したアカウントをご確認ください。","blocked":"Google での本人確認を開始できません。通常のブラウザで再度開くか、下記のメールでご依頼ください。","denied":"本人確認または権限の確認ができませんでした。同じ Google アカウントで再度確認するか、メールでご依頼ください。","changed":"保存内容が変わったため削除を中止しました。すべての端末でゲームを閉じ、最初からやり直してください。","partial":"クラウドのデータは削除されましたが、ゲームアカウントの削除は完了していません。同じアカウントで再度確認するか、サポートまでご連絡ください。","uncertain":"アカウントの削除結果を確認できません。クラウドのデータはすでに削除された可能性があります。再ログインする前に下記のメールでお問い合わせください。","cloudUnknown":"クラウドのデータの削除結果が確認できず、アカウントの削除を中止しました。同じアカウントで再度ご確認ください。","authFailed":"ゲームアカウントを削除できませんでした。同じアカウントで再度確認するか、メールでご依頼ください。","bad":"本人確認または保存状況の確認ができません。接続を確認してからやり直してください。","slow":"リクエストが多すぎます。しばらくしてから再度試すか、メールをご利用ください。","other":"別の端末でセーブデータが再作成されました。アカウントの削除を中止しました。すべての端末でゲームを閉じて再度ご確認ください。","reload":"やり直す","done":"削除完了","unexpected":"既存のゲームアカウントであることを確認できなかったため、削除を中止しました。下記のメールでお問い合わせください。"}};
+  const by=id=>document.getElementById(id);
+  const flow=by('flow'), notice=by('status'), modal=by('question');
+  const expiry=240000;
+  const samePage=()=>location.origin===ORIGIN && location.pathname===PATH &&
+    window.isSecureContext && window.top===window.self && !window.opener;
+  const canVerify=()=>samePage() && !!window.crypto?.getRandomValues && typeof modal.showModal==='function';
+  let lang='ko', msg='', state='start', serial=0, timer, guard, active=null, usedLibrary=false;
+  const article=()=>by(lang);
+  const labels=()=>LANG[lang];
+  const show=(id,yes)=>{by(id).hidden=!yes};
+  const set=(id,text)=>{by(id).textContent=text};
+  const problem=code=>Object.assign(new Error('request stopped'),{kind:code});
+  function render() {
+    const c=labels(), checking=state==='checking', signed=state==='verified', removing=state==='removing';
+    flow.dataset.state=state;
+    flow.setAttribute('aria-busy',String(checking || removing));
+    set('status',msg?c[msg]:'');
+    show('status',!!msg);
+    show('before',state==='start');
+    show('begin',canVerify() && state==='start');
+    show('local',!canVerify() && state==='start');
+    by('official').href=ORIGIN+PATH+'#'+lang;
+    show('picker',state==='ready');
+    show('details',signed);
+    show('complete',state==='success');
+    show('reset',!removing && state!=='start' && state!=='success' && msg!=='uncertain');
+    set('reset',state==='error'?c.reload:c.reset);
+    by('review').disabled=!signed || !by('consent').checked;
+    by('confirm').disabled=!signed || !by('consent').checked;
+    set('heading',state==='success'?c.done:c.heading);
+    const position=removing||state==='success'||modal.open?2:signed?1:0;
+    [...flow.querySelectorAll('.trail li')].forEach((item,i)=>{
+      item.textContent=c.steps[i];
+      if(i===position)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
+      item.classList.toggle('visited',position>i);
+    });
+    if(signed && active) {
+      set('scope',active.update?c.withSave:c.withoutSave);
+      set('account',active.email);
+      set('again',active.email);
+      set('modalScope',active.update?c.withSave:c.withoutSave);
     }
   }
-(() => {
-  const articles = Array.from(document.querySelectorAll('article'));
-  const tabs = Array.from(document.querySelectorAll('nav a'));
-  function show() {
-    const requested = location.hash.slice(1) || new URLSearchParams(location.search).get('lang') || navigator.language.split('-')[0];
-    const selected = articles.find(item => item.lang === requested) || document.getElementById('en');
-    for (const item of articles) item.hidden = item !== selected;
-    for (const link of tabs) {
-      if (link.lang === selected.lang) link.setAttribute('aria-current','page');
-      else link.removeAttribute('aria-current');
+  function transition(next,message='') {
+    state=next;msg=message;render();
+  }
+  function forget() {
+    serial++;clearInterval(timer);clearTimeout(guard);
+    if(modal.open)modal.close();
+    active=null;
+    by('consent').checked=false;
+    by('picker').replaceChildren();
+    for(const id of ['account','again','scope','modalScope','time'])set(id,'');
+  }
+  function finish(next,message) {
+    forget();transition(next,message);
+    if(message)notice.focus({preventScroll:true});
+  }
+  function language(){
+    const requested=location.hash.slice(1) || new URLSearchParams(location.search).get('lang') ||
+      (navigator.language||'ko').split('-')[0];
+    const next=Object.prototype.hasOwnProperty.call(LANG,requested)?requested:'en';
+    if(state==='removing')return;
+    if(next!==lang && !['start','success','error'].includes(state)) {
+      forget();state='start';msg='';
+      if(usedLibrary){location.reload();return}
     }
-    document.documentElement.lang = selected.lang;
-    document.title = selected.querySelector('h1').textContent + ' · ' + selected.dataset.name;
-    document.querySelector('.brand span').textContent = selected.dataset.name;
+    lang=next;
+    const el=article();
+    for(const a of document.querySelectorAll('article'))a.hidden=a!==el;
+    for(const a of document.querySelectorAll('nav a')){
+      if(a.lang===lang)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    }
+    for(const e of document.querySelectorAll('[data-t]'))e.textContent=labels()[e.dataset.t];
+    document.documentElement.lang=lang;document.title=el.querySelector('h1').textContent+' · '+el.dataset.name;
+    document.querySelector('.brand span').textContent=el.dataset.name;
+    el.querySelector('.intro').after(flow);flow.hidden=false;render();
     window.scrollTo(0,0);
   }
-  for (const link of tabs) link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    try {
-      history.replaceState(null, '', link.hash);
-      show();
-    } catch {
-      location.hash = link.hash;
-    }
-  });
-  window.addEventListener('hashchange', show);
-  show();
-  for (const button of document.querySelectorAll('.copy')) {
-    button.hidden = false;
-    button.addEventListener('click', async () => {
-      const address = button.parentNode.querySelector('.address');
-      const note = button.closest('section').querySelector('[role=status]');
-      try {
-        await navigator.clipboard.writeText(address.textContent);
-        note.textContent = button.dataset.success;
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents(address);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        note.textContent = button.dataset.fallback;
-      }
-    });
+  // Nonce binds the callback to this button. The server validates the credential.
+  function nonceValue() {
+    const bytes=new Uint8Array(24);crypto.getRandomValues(bytes);
+    return Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('');
   }
+  function claims(credential,nonce) {
+    if(typeof credential!=='string'||credential.length>18000)throw problem('denied');
+    const parts=credential.split('.');
+    if(parts.length!==3 || !/^[A-Za-z0-9_-]+$/.test(parts[1]))throw problem('denied');
+    const binary=atob(parts[1].replace(/-/g,'+').replace(/_/g,'/'));
+    const token=JSON.parse(new TextDecoder().decode(Uint8Array.from(binary,c=>c.charCodeAt(0))));
+    if(token.aud!==CLIENT||token.nonce!==nonce||typeof token.sub!=='string'||!token.sub||!['accounts.google.com','https://accounts.google.com'].includes(token.iss)
+       ||!Number.isFinite(token.exp)||token.exp*1000<Date.now()||token.email_verified!==true)throw problem('denied');
+    return token.sub;
+  }
+  async function send(url,body,token,method='POST') {
+    const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),16000);
+    const headers={};
+    if(body)headers['Content-Type']='application/json';
+    if(token)headers.Authorization='Bearer '+token;
+    try {
+      const res=await fetch(url,{method,mode:'cors',redirect:'error',credentials:'omit',cache:'no-store',
+        referrerPolicy:'strict-origin',signal:controller.signal,headers,body:body?JSON.stringify(body):undefined});
+      const data=await res.json();
+      if(!res.ok||!data||data.error){
+        const name=String(data?.error?.message||'').split(/[ :]/)[0];
+        let kind='bad';
+        if(['USER_NOT_FOUND','EMAIL_NOT_FOUND','FEDERATED_USER_ID_NOT_FOUND'].includes(name))kind='unknown';
+        if(res.status===401||res.status===403||name==='USER_DISABLED')kind='denied';
+        if(res.status===429||name==='TOO_MANY_ATTEMPTS_TRY_LATER')kind='slow';
+        if(data?.error?.status==='FAILED_PRECONDITION'||res.status===409||res.status===412||res.status===404)kind='changed';
+        throw Object.assign(problem(kind),{rejected:res.status>=400 && res.status<500 && !!data?.error});
+      }
+      if(res.status!==200||typeof data!=='object')throw problem('bad');
+      return data;
+    }finally{clearTimeout(timeout)}
+  }
+  function identity(op,data){return send(AUTH+op+'?key='+KEY,data)}
+  // Never request payload. A missing save is valid only for this exact UID.
+  async function metadata(session) {
+    const reply=await send(BASE+DB+':batchGet',{documents:[session.document],mask:{fieldPaths:['revision']}},session.token);
+    if(!Array.isArray(reply)||reply.length!==1)throw problem('bad');
+    const row=reply[0];
+    if(row.missing===session.document&&!row.found)return null;
+    const doc=row.found;
+    if(row.missing||doc?.name!==session.document||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,9})?Z$/.test(doc?.updateTime)
+       ||!Number.isFinite(Date.parse(doc.updateTime)))throw problem('denied');
+    return doc.updateTime;
+  }
+  function remaining(s){
+    const real=Date.now()-s.wall, running=performance.now()-s.tick;
+    return real<0||running<0 ? 0 : expiry-Math.max(real,running);
+  }
+  function count() {
+    if(state!=='verified'||!active)return;
+    const sec=Math.ceil(remaining(active)/1000);
+    if(sec<=0){finish('error','expired');return}
+    set('time',Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'));
+  }
+  async function verify(reply,nonce,turn) {
+    if(state!=='ready'||turn!==serial||!canVerify())return;
+    transition('checking','checking');
+    clearTimeout(guard);by('picker').replaceChildren();
+    const stamp={tick:performance.now(),wall:Date.now()};
+    try {
+      const sub=claims(reply.credential,nonce);
+      const token=await identity('signInWithIdp',{
+        requestUri:ORIGIN+PATH,
+        postBody:new URLSearchParams({id_token:reply.credential,providerId:'google.com'}).toString(),
+        autoCreate:false,returnSecureToken:true,returnIdpCredential:false
+      });
+      if(turn!==serial)return;
+      if(token.isNewUser)throw problem('unexpected');
+      if(token.needConfirmation||token.needEmail||token.mfaPendingCredential||token.providerId!=='google.com'||
+        !token.idToken||typeof token.localId!=='string'||!/^[a-zA-Z0-9_-]{1,128}$/.test(token.localId))throw problem('denied');
+      const result=await identity('lookup',{idToken:token.idToken});
+      if(turn!==serial)return;
+      const user=result.users?.[0];
+      if(result.users?.length!==1||user.localId!==token.localId||user.disabled||user.emailVerified!==true||
+         typeof user.email!=='string'||!user.email.includes('@')||
+         !user.providerUserInfo?.some(p=>p.providerId==='google.com' && (p.rawId?p.rawId===sub:
+           p.federatedId===sub || p.federatedId==='https://accounts.google.com/'+sub)))throw problem('denied');
+      const session={...stamp,email:user.email,token:token.idToken,document:DB+'/arcadeSaves/'+user.localId};
+      const updated=await metadata(session);
+      if(turn!==serial)return;
+      if(remaining(session)<=0)throw problem('expired');
+      active=Object.freeze({...session,update:updated});
+      by('consent').checked=false;transition('verified');count();timer=setInterval(count,1000);
+      by('account').focus({preventScroll:true});
+    }catch(e){if(turn===serial)finish('error',e.kind||'bad')}
+  }
+  function start() {
+    if(state!=='start'||!canVerify())return;
+    if(usedLibrary){location.reload();return}
+    usedLibrary=true;
+    const turn=++serial, nonce=nonceValue();
+    transition('checking','preparing');
+    const load=document.createElement('script');
+    const fail=()=>{if(serial===turn)finish('error','blocked')};
+    guard=setTimeout(fail,18000);
+    load.src=GIS+'?hl='+lang;load.async=true;
+    load.onerror=fail;
+    load.onload=()=>{
+      if(serial!==turn)return;
+      clearTimeout(guard);
+      try{
+        const gis=window.google.accounts.id;
+        gis.initialize({client_id:CLIENT,nonce,auto_select:false,button_auto_select:false,ux_mode:'popup',
+          callback:reply=>verify(reply,nonce,turn)});
+        transition('ready','ready');
+        const slot=by('picker');
+        gis.renderButton(slot,{theme:'outline',size:'large',shape:'pill',type:'standard',text:'signin_with',
+          locale:lang,width:Math.max(180,Math.floor(Math.min(slot.clientWidth,322)))});
+        guard=setTimeout(()=>{if(state==='ready'&&serial===turn)finish('error','expired')},240000);
+      }catch{fail()}
+    };
+    document.head.append(load);
+  }
+  function approved(){
+    if(state!=='verified'||!active||!by('consent').checked||!canVerify())return false;
+    if(remaining(active)<=0){finish('error','expired');return false}
+    return true;
+  }
+  async function remove(session,turn) {
+    let phase='before';
+    const check=()=>{
+      if(turn!==serial||!samePage()||state!=='removing'||remaining(session)<=0)throw problem('expired');
+    };
+    try {
+      check();
+      if(session.update) {
+        phase='cloud';
+        const data=await send(BASE+session.document+'?currentDocument.updateTime='+encodeURIComponent(session.update),null,session.token,'DELETE');
+        if(Array.isArray(data)||Object.keys(data).length)throw problem('bad');
+        phase='cleared';
+      }
+      check();
+      // Recheck absence even when the account initially had no cloud save.
+      if(await metadata(session)!==null)throw problem(session.update?'other':'changed');
+      check();phase='identity';
+      const result=await identity('delete',{idToken:session.token});
+      if(Array.isArray(result)||result.kind&&result.kind!=='identitytoolkit#DeleteAccountResponse')throw problem('bad');
+      if(turn===serial)finish('success',session.update?'success':'successEmpty');
+    } catch(e) {
+      if(turn!==serial)return;
+      let message=e.kind||'bad';
+      if(phase==='identity')message=e.rejected?(session.update?'partial':'authFailed'):'uncertain';
+      if(phase==='cleared' && message!=='other')message='partial';
+      if(phase==='cloud' && !e.rejected)message='cloudUnknown';
+      finish('error',message);
+    }
+  }
+  by('begin').onclick=start;
+  by('consent').onchange=()=>render();
+  by('review').onclick=()=>{if(approved()&&!modal.open){modal.showModal();by('back').focus();render()}};
+  by('back').onclick=()=>modal.close();
+  modal.addEventListener('close',()=>{if(state==='verified')render()});
+  by('confirm').onclick=()=>{
+    if(!modal.open||!approved())return;
+    const session=active,turn=serial;
+    clearInterval(timer);modal.close();transition('removing','removing');
+    const perform=async lock=>{
+      if(!lock){if(turn===serial)finish('error','changed');return}
+      await remove(session,turn);
+    };
+    if(navigator.locks?.request)navigator.locks.request('lightday-arcade:remove',{ifAvailable:true},perform)
+      .catch(()=>{if(turn===serial)finish('error','uncertain')});
+    else perform(true);
+  };
+  by('reset').onclick=()=>{
+    if(state==='removing')return;
+    forget();transition('start');
+    if(usedLibrary)location.reload();
+  };
+  for(const a of document.querySelectorAll('nav a'))a.addEventListener('click',e=>{
+    e.preventDefault();if(state==='removing')return;
+    try{history.replaceState(null,'',a.hash)}catch{location.hash=a.hash}
+    language();
+  });
+  window.addEventListener('hashchange',language);
+  window.addEventListener('beforeunload',e=>{if(state==='removing'){e.preventDefault();e.returnValue=''}});
+  window.addEventListener('pagehide',()=>{
+    const pending=state==='removing';forget();
+    transition(pending?'error':'start',pending?'uncertain':'');
+  });
+  window.addEventListener('pageshow',e=>{if(e.persisted&&usedLibrary&&state==='start')location.reload()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)count()});
+  for(const button of document.querySelectorAll('.copy')){
+    button.hidden=false;
+    button.onclick=async()=>{
+      const address=button.parentNode.querySelector('.address');
+      const box=button.closest('section').querySelector('[role=status]');
+      try{await navigator.clipboard.writeText(address.textContent);box.textContent=button.dataset.success}
+      catch{
+        const range=document.createRange();range.selectNodeContents(address);
+        const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+        box.textContent=button.dataset.fallback;
+      }
+    };
+  }
+  if(location.protocol==='file:'&&!/\/info\/[^/]+$/.test(location.pathname)){
+    for(const a of document.querySelectorAll('article a[href*="TermsOfUse/"]'))a.href='lightday-arcade-terms.html'+a.hash;
+  }
+  language();
 })();
 </script>
 </body>
